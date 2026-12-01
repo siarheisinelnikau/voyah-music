@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.6",
-  "title": "Voyah Music 0.2.6",
-  "notes": "- Send tracks with Voyah Music Transfer while the Android phone shares its internet connection with the car over Wi-Fi.\n- Updated player layout for wide and compact head-unit displays, with library controls grouped next to the track list.\n- Separate Mazda EZ-6 build with its own app ID (`app.mazdaez6music.player`) and in-app update asset.\n\nUse **MazdaEZ6Music-v0.2.6.apk** on the Mazda EZ-6, **VoyahMusic-v0.2.6.apk** on Voyah, and **VoyahMusicTransfer-v0.2.6.apk** on the Android phone. Transfer works with both head-unit builds. Back up local music before replacing any debug build that uses a different signing certificate.",
-  "commit": "eab728c28fd829c3cbca0a210a8ce6ba5f1e37a2",
-  "version_code": 8,
+  "tag": "v0.2.7",
+  "title": "Voyah Music 0.2.7",
+  "notes": "Voyah Music and Voyah Music Transfer share a refreshed icon design, with distinct symbols for playing and sending music.\n\n- Voyah and Mazda EZ-6 now use a record icon. The player carries the same mark into its startup animation and playback panel.\n- Voyah Music Transfer uses a phone-and-arrow icon that is easy to distinguish on the launcher.\n- On Android 12 and later, the system startup screen uses the same dark background as the app.\n\nInstall **VoyahMusic-v0.2.7.apk** on Voyah, **MazdaEZ6Music-v0.2.7.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.7.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "dcd9738eccfcd44f8bbb8e2a4bcd019a1235c07b",
+  "version_code": 9,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.6.apk"
+      "name": "VoyahMusic-v0.2.7.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.6.apk"
+      "name": "MazdaEZ6Music-v0.2.7.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.6.apk"
+      "name": "VoyahMusicTransfer-v0.2.7.apk"
     }
   ]
 }
