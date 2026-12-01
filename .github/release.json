@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.8",
-  "title": "Voyah Music 0.2.8",
-  "notes": "Voyah Music and Mazda EZ-6 Music now have a **Show splash screen on launch** checkbox in Settings under Appearance. Clear it to go directly to the player. Your previous choice carries over when you update.\n\nInstall **VoyahMusic-v0.2.8.apk** on Voyah, **MazdaEZ6Music-v0.2.8.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.8.apk** on your Android phone. Android 9 or later is required.",
-  "commit": "1ef02b078fc5ad7e05e760a5293041feedb1f3db",
-  "version_code": 10,
+  "tag": "v0.2.9",
+  "title": "Voyah Music 0.2.9",
+  "notes": "The launch animation now opens on a vinyl record and the player name. The record spins up, drives a pair of equalizers, and opens an iris into your library. The shorter sequence waits until the player window is visible. Tap the splash or press Back or Escape to dismiss it immediately.\n\nInstall **VoyahMusic-v0.2.9.apk** on Voyah, **MazdaEZ6Music-v0.2.9.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.9.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "f96cb4f4d27d9fbb25d8d23a68b7d4d69c74a917",
+  "version_code": 11,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.8.apk"
+      "name": "VoyahMusic-v0.2.9.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.8.apk"
+      "name": "MazdaEZ6Music-v0.2.9.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.8.apk"
+      "name": "VoyahMusicTransfer-v0.2.9.apk"
     }
   ]
 }
