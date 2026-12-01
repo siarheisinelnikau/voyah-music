@@ -11,6 +11,7 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -79,12 +80,12 @@ public abstract class MusicActivity extends Activity {
 
     protected abstract void showMain();
 
-    /** Whether this app plays a startup intro, which Settings can then turn off. */
     /** Whether Settings offers the playback visualization; only the player draws one. */
     protected boolean hasVisualization() {
         return false;
     }
 
+    /** Whether this app plays a startup intro that can be turned off in Settings. */
     protected boolean hasStartupAnimation() {
         return false;
     }
@@ -224,13 +225,13 @@ public abstract class MusicActivity extends Activity {
             ui.add(appearance, smooth, MATCH, WRAP, 10);
         }
         if (hasStartupAnimation()) {
-            Switch intro = new Switch(this);
-            intro.setText(R.string.startup_animation);
-            intro.setTextColor(UiKit.TEXT);
-            intro.setMinHeight(ui.dp(48));
-            intro.setChecked(prefs.startupAnimation());
-            intro.setOnCheckedChangeListener((button, enabled) -> prefs.startupAnimation(enabled));
-            ui.add(appearance, intro, MATCH, WRAP, 10);
+            CheckBox splash = new CheckBox(this);
+            splash.setText(R.string.show_splash_on_launch);
+            splash.setTextColor(UiKit.TEXT);
+            splash.setMinHeight(ui.dp(48));
+            splash.setChecked(prefs.startupAnimation());
+            splash.setOnCheckedChangeListener((button, enabled) -> prefs.startupAnimation(enabled));
+            ui.add(appearance, splash, MATCH, WRAP, 10);
         }
 
         LinearLayout releases = ui.card(16);

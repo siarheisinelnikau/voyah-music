@@ -15,7 +15,7 @@
     <string name="update_available_short">Update available</string>
     <string name="installed_version">Installed version %1$s</string>
     <string name="startup_updates">Check for updates on startup</string>
-    <string name="startup_animation">Startup animation</string>
+    <string name="show_splash_on_launch">Show splash screen on launch</string>
     <string name="visualization">Visualization</string>
     <string name="spectrum">Spectrum</string>
     <string name="wave">Wave</string>
