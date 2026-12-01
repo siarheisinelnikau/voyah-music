@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.7",
-  "title": "Voyah Music 0.2.7",
-  "notes": "Voyah Music and Voyah Music Transfer share a refreshed icon design, with distinct symbols for playing and sending music.\n\n- Voyah and Mazda EZ-6 now use a record icon. The player carries the same mark into its startup animation and playback panel.\n- Voyah Music Transfer uses a phone-and-arrow icon that is easy to distinguish on the launcher.\n- On Android 12 and later, the system startup screen uses the same dark background as the app.\n\nInstall **VoyahMusic-v0.2.7.apk** on Voyah, **MazdaEZ6Music-v0.2.7.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.7.apk** on your Android phone. Android 9 or later is required.",
-  "commit": "dcd9738eccfcd44f8bbb8e2a4bcd019a1235c07b",
-  "version_code": 9,
+  "tag": "v0.2.8",
+  "title": "Voyah Music 0.2.8",
+  "notes": "Voyah Music and Mazda EZ-6 Music now have a **Show splash screen on launch** checkbox in Settings under Appearance. Clear it to go directly to the player. Your previous choice carries over when you update.\n\nInstall **VoyahMusic-v0.2.8.apk** on Voyah, **MazdaEZ6Music-v0.2.8.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.8.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "1ef02b078fc5ad7e05e760a5293041feedb1f3db",
+  "version_code": 10,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.7.apk"
+      "name": "VoyahMusic-v0.2.8.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.7.apk"
+      "name": "MazdaEZ6Music-v0.2.8.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.7.apk"
+      "name": "VoyahMusicTransfer-v0.2.8.apk"
     }
   ]
 }
