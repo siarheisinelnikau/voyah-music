@@ -13,7 +13,7 @@ A companion app for [Open Voyah Controls](https://github.com/siarheisinelnikau/o
 - Before sending, the phone checks the files with the car: tracks the car already has are not sent again, and for files with the same name you choose **Replace**, **Keep both**, or **Skip**.
 - Each time the player opens, it plays a short startup animation in the Open Voyah Controls style; Settings can turn it off.
 
-![Voyah Music on the head unit](docs/screenshots/player.png)
+![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
 
 | Folders and tracks | Player settings |
 | --- | --- |

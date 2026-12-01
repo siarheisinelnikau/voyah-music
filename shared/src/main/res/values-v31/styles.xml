@@ -1,0 +1,5 @@
+<resources>
+    <style name="MusicWindowTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/music_background</item>
+    </style>
+</resources>

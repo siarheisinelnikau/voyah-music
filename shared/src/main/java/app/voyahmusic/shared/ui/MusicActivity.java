@@ -113,7 +113,7 @@ public abstract class MusicActivity extends Activity {
     protected LinearLayout page() {
         LinearLayout root = ui.column();
         root.setFocusableInTouchMode(true);
-        root.setBackgroundColor(UiKit.BACKGROUND);
+        root.setBackgroundColor(ui.background);
         int margin = ui.dp(getResources().getConfiguration().screenWidthDp >= 720 ? 28 : 16);
         root.setPadding(margin, ui.dp(12), margin, ui.dp(12));
         return root;

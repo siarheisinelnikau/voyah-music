@@ -7,7 +7,7 @@
         android:name=".PlayerApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/music_data_rules"
-        android:icon="@drawable/ic_voyah_music"
+        android:icon="@mipmap/voyah_music_launcher"
         android:label="@string/player_name"
         android:theme="@style/MusicTheme">
         <meta-data android:name="org.openvoyah.controls.PANEL_ICON" android:resource="@drawable/ic_voyah_music" />

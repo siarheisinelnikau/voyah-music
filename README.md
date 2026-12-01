@@ -13,7 +13,7 @@
 - Перед отправкой телефон сверяет файлы с машиной: уже имеющиеся треки не отправляются повторно, а для файлов с тем же именем можно выбрать «Заменить», «Оставить оба» или «Пропустить».
 - При каждом открытии плеер показывает короткую заставку в стиле Open Voyah Controls; её можно отключить в настройках.
 
-![Voyah Music on the head unit](docs/screenshots/player.png)
+![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
 
 | Папки и треки | Настройки плеера |
 | --- | --- |
@@ -23,7 +23,7 @@
 | --- | --- |
 | ![QR pairing on the head unit](docs/screenshots/receive.png) | ![Pairing confirmation on the head unit](docs/screenshots/approve.png) |
 
-![Заставка Voyah Music](docs/screenshots/intro.png)
+![Voyah Music startup animation](docs/screenshots/intro.png)
 
 | Передача с телефона | Настройки на телефоне |
 | --- | --- |

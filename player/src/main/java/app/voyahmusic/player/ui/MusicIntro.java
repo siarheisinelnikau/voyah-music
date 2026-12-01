@@ -1,11 +1,7 @@
 package app.voyahmusic.player.ui;
 
-import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -14,12 +10,11 @@ import android.graphics.LightingColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.provider.Settings;
+import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -29,7 +24,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.widget.FrameLayout;
 
 import app.voyahmusic.shared.R;
 import app.voyahmusic.shared.ui.UiKit;
@@ -109,9 +103,6 @@ final class MusicIntro extends View {
         static final float WARM = 960;
     }
 
-    /** The extra that holds a debuggable build's intro at one point of its timeline, for screenshots. */
-    static final String DEBUG_PHASE = "intro_millis";
-
     private static final int STEADY_FRAMES = 6;
     private static final long SETTLE_LIMIT_NANOS = 450_000_000L;
     /** Beyond the slowest pace the clock allows, the intro removes itself, so it can never stay over the app. */
@@ -123,13 +114,6 @@ final class MusicIntro extends View {
     private static final float FLIGHT = .32f;
     /** The share of the spreading backdrop and of the iris that is solid; the rest is a soft edge. */
     private static final float IRIS_CLEAR = .68f;
-    private static final Object TAG = new Object();
-    private static final IntroPacing.Arrivals ARRIVALS = new IntroPacing.Arrivals();
-    /**
-     * The last intro ended because the window left the screen. Android keeps the last frame of a leaving window
-     * as the picture it shows on the way back, so that return starts from the backdrop rather than the app.
-     */
-    private static boolean interrupted;
     private static final int WARM_LIGHT = 0xFFE1C992;
 
     // The mark in its own units: 160 wide and 100 tall, the record in the middle.
@@ -162,10 +146,12 @@ final class MusicIntro extends View {
     /** The player was on screen when the intro began, so the backdrop spreads over it first. */
     private final boolean veiled;
     private final View content;
+    private final Consumer<Boolean> onInterruption;
     private final float density;
     private final String title;
     private final String caption;
 
+    private final int background;
     private final int accent;
     private final int shade;
     private final int body;
@@ -185,7 +171,7 @@ final class MusicIntro extends View {
     private final RectF rect = new RectF();
     private final Matrix matrix = new Matrix();
     private final Matrix irisMatrix = new Matrix();
-    private final Path note = new Path();
+    private final Drawable note;
     private final Shader barShader;
     private final Shader vinylShader;
     private final Shader rimShader;
@@ -242,71 +228,33 @@ final class MusicIntro extends View {
     private float dismissed;
     private final Runnable watchdog = this::finish;
 
-    /**
-     * Called from the activity's {@code onStart}. Plays the intro when the player comes back on screen from another
-     * app or the home screen, the intro is enabled and system animations are on.
-     */
-    static void onActivityStart(Activity activity, boolean enabled) {
-        boolean arrived = ARRIVALS.onStart();
-        float held = heldMillis(activity);
-        if (held < 0f && (!arrived || !enabled)) return;
-        float scale = Settings.Global.getFloat(activity.getContentResolver(),
-                Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
-        if (held < 0f && (!ValueAnimator.areAnimatorsEnabled() || scale <= 0f)) return;
-        ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
-        View previous = decor.findViewWithTag(TAG);
-        if (previous instanceof MusicIntro) ((MusicIntro) previous).finish();
-        // A window that is already attached shows the player as it was left, from a snapshot or on its own; a new
-        // window starts from the plain window background, which the backdrop matches. Car head units take no task
-        // snapshots and show that background on every return as well.
-        boolean veiled = held < 0f && decor.isAttachedToWindow() && !interrupted
-                && !activity.getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
-        interrupted = false;
-        decor.addView(new MusicIntro(activity, Math.max(scale, .01f), held, veiled),
-                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-    }
-
-    /** Called from the activity's {@code onStop}. */
-    static void onActivityStop(Activity activity) {
-        ARRIVALS.onStop(activity.isChangingConfigurations());
-    }
-
-    /** Called when the activity opens another screen itself, so that coming back from it skips the intro. */
-    static void onOwnScreenOpened() {
-        ARRIVALS.handOff();
-    }
-
-    private static float heldMillis(Activity activity) {
-        boolean debuggable = (activity.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-        Intent intent = activity.getIntent();
-        return debuggable && intent != null ? intent.getFloatExtra(DEBUG_PHASE, -1f) : -1f;
-    }
-
-    private MusicIntro(Activity activity, float durationScale, float heldMillis, boolean veiled) {
-        super(activity);
+    MusicIntro(Context context, View content, float durationScale, float heldMillis, boolean veiled,
+            Consumer<Boolean> onInterruption) {
+        super(context);
         this.durationScale = durationScale;
         this.heldMillis = heldMillis;
         this.veiled = veiled;
-        content = activity.findViewById(android.R.id.content);
-        setTag(TAG);
+        this.content = content;
+        this.onInterruption = onInterruption;
         density = getResources().getDisplayMetrics().density;
-        title = activity.getString(app.voyahmusic.player.R.string.player_name);
-        caption = activity.getString(R.string.player_intro_caption);
+        title = context.getString(app.voyahmusic.player.R.string.player_name);
+        caption = context.getString(R.string.player_intro_caption);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         // Above the bar backgrounds that the window adds later, without a shadow.
         setOutlineProvider(null);
         setTranslationZ(1_000f);
 
-        UiKit ui = new UiKit(activity);
+        UiKit ui = new UiKit(context);
+        background = ui.background;
         accent = ui.accent;
         int steel = mix(UiKit.MUTED, ui.edge, .30f);
-        shade = mix(mix(steel, UiKit.BACKGROUND, .78f), accent, .12f);
-        body = mix(steel, UiKit.BACKGROUND, .32f);
+        shade = mix(mix(steel, background, .78f), accent, .12f);
+        body = mix(steel, background, .32f);
         light = mix(steel, Color.WHITE, .86f);
-        glowCore = mix(UiKit.BACKGROUND, accent, .30f);
-        glowEdge = alpha(mix(UiKit.BACKGROUND, accent, .13f), .64f);
+        glowCore = mix(background, accent, .30f);
+        glowEdge = alpha(mix(background, accent, .13f), .64f);
         vinylGroove = mix(light, accent, .15f);
-        glyph = mix(UiKit.BACKGROUND, shade, .45f);
+        glyph = mix(background, shade, .45f);
         // Multiplying by the accent keeps the bevels and shadows of the steel while it takes the accent color.
         charged = new LightingColorFilter(accent & 0xFFFFFF, 0);
 
@@ -318,16 +266,17 @@ final class MusicIntro extends View {
         captionPaint.setTextSize(sp(14));
         captionPaint.setLetterSpacing(.043f);
 
-        buildNote();
+        note = context.getDrawable(R.drawable.ic_voyah_music).mutate();
+        note.setBounds(-11, -11, 11, 11);
         // Bars are drawn from one gradient between -1 and 1, stretched to each bar's height.
         barShader = new LinearGradient(0f, -1f, 0f, 1f,
                 new int[] {tone(.95f, .80f), tone(.68f, .42f), tone(.40f, .28f), tone(.68f, .42f), tone(.92f, .74f)},
                 new float[] {0f, .28f, .50f, .72f, 1f}, Shader.TileMode.CLAMP);
         // Vinyl stays nearly black so the steel rim and the label carry the light.
-        int deep = mix(UiKit.BACKGROUND, Color.BLACK, .35f);
+        int deep = mix(background, Color.BLACK, .35f);
         vinylShader = new RadialGradient(CX, CY, DISC,
-                new int[] {mix(UiKit.BACKGROUND, body, .22f), mix(UiKit.BACKGROUND, body, .10f), deep,
-                        mix(UiKit.BACKGROUND, body, .28f)}, new float[] {0f, .40f, .88f, 1f},
+                new int[] {mix(background, body, .22f), mix(background, body, .10f), deep,
+                        mix(background, body, .28f)}, new float[] {0f, .40f, .88f, 1f},
                 Shader.TileMode.CLAMP);
         rimShader = new LinearGradient(CX - DISC, CY - DISC, CX + DISC, CY + DISC,
                 new int[] {tone(1f), tone(.78f), tone(.30f), tone(.62f)}, new float[] {0f, .32f, .70f, 1f},
@@ -342,35 +291,11 @@ final class MusicIntro extends View {
                 new int[] {Color.TRANSPARENT, mix(Color.WHITE, accent, .10f), Color.TRANSPARENT}, null,
                 Shader.TileMode.CLAMP);
         iris = new RadialGradient(0f, 0f, 1f,
-                new int[] {alpha(UiKit.BACKGROUND, 0f), alpha(UiKit.BACKGROUND, 0f), UiKit.BACKGROUND},
+                new int[] {alpha(background, 0f), alpha(background, 0f), background},
                 new float[] {0f, IRIS_CLEAR, 1f}, Shader.TileMode.CLAMP);
         wave = new RadialGradient(0f, 0f, 1f,
-                new int[] {UiKit.BACKGROUND, UiKit.BACKGROUND, alpha(UiKit.BACKGROUND, 0f)},
+                new int[] {background, background, alpha(background, 0f)},
                 new float[] {0f, IRIS_CLEAR, 1f}, Shader.TileMode.CLAMP);
-    }
-
-    /** The beamed notes of the Voyah Music icon, centered on the record's label. */
-    private void buildNote() {
-        note.moveTo(45f, 39f);
-        note.lineTo(77f, 31f);
-        note.lineTo(77f, 66f);
-        note.cubicTo(77f, 74f, 70f, 80f, 62f, 80f);
-        note.cubicTo(55f, 80f, 51f, 76f, 51f, 71f);
-        note.cubicTo(51f, 64f, 58f, 59f, 66f, 59f);
-        note.cubicTo(68f, 59f, 69f, 59f, 71f, 60f);
-        note.lineTo(71f, 44f);
-        note.lineTo(51f, 49f);
-        note.lineTo(51f, 73f);
-        note.cubicTo(51f, 80f, 44f, 86f, 36f, 86f);
-        note.cubicTo(29f, 86f, 25f, 82f, 25f, 77f);
-        note.cubicTo(25f, 70f, 32f, 65f, 40f, 65f);
-        note.cubicTo(42f, 65f, 43f, 65f, 45f, 66f);
-        note.close();
-        Matrix place = new Matrix();
-        place.setTranslate(-51f, -58.5f);
-        place.postScale(.30f, .30f);
-        place.postTranslate(CX, CY);
-        note.transform(place);
     }
 
     @Override protected void onAttachedToWindow() {
@@ -390,6 +315,7 @@ final class MusicIntro extends View {
 
     @Override protected void onDetachedFromWindow() {
         Choreographer.getInstance().removeFrameCallback(tick);
+        removeCallbacks(watchdog);
         scheduled = false;
         placeContent(0f);
         super.onDetachedFromWindow();
@@ -402,7 +328,7 @@ final class MusicIntro extends View {
             shown = true;
             if (heldMillis < 0f) schedule();
         } else if (shown && heldMillis < 0f && !finished) {
-            interrupted = clock != null || !veiled;
+            onInterruption.accept(clock != null || !veiled);
             post(this::finish);
         }
     }
@@ -454,7 +380,7 @@ final class MusicIntro extends View {
         else schedule();
     }
 
-    private void finish() {
+    void finish() {
         if (finished) return;
         finished = true;
         Choreographer.getInstance().removeFrameCallback(tick);
@@ -578,7 +504,7 @@ final class MusicIntro extends View {
     private void drawBackdrop(Canvas canvas, float hole) {
         if (hole >= 1f) return;
         plain.setShader(null);
-        plain.setColor(UiKit.BACKGROUND);
+        plain.setColor(background);
         if (hole > 0f) {
             float radius = Math.max(1f, irisReach * hole / IRIS_CLEAR);
             irisMatrix.setScale(radius, radius);
@@ -808,12 +734,15 @@ final class MusicIntro extends View {
             canvas.drawCircle(CX, CY, LABEL, stroke);
             // The note is pressed into the label: a light lower edge under a dark face.
             canvas.save();
+            canvas.translate(CX, CY);
+            canvas.save();
             canvas.translate(.3f, .4f);
-            fill.setColor(tone(1f, .55f));
-            canvas.drawPath(note, fill);
+            note.setTint(tone(1f, .55f));
+            note.draw(canvas);
             canvas.restore();
-            fill.setColor(glyph);
-            canvas.drawPath(note, fill);
+            note.setTint(glyph);
+            note.draw(canvas);
+            canvas.restore();
         });
         for (int i = 0; i < BAR_HEIGHTS.length; i++) {
             float half = BAR_HEIGHTS[i] / 2f;

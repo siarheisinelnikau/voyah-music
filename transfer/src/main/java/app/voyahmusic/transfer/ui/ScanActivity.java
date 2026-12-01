@@ -51,7 +51,7 @@ public final class ScanActivity extends Activity {
         super.onCreate(saved);
         UiKit ui = new UiKit(this);
         LinearLayout page = ui.column();
-        page.setBackgroundColor(UiKit.BACKGROUND);
+        page.setBackgroundColor(ui.background);
         page.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(16));
         LinearLayout header = ui.row();
         header.addView(ui.iconButton(UiKit.Icon.BACK, getText(R.string.back), false, this::finish),

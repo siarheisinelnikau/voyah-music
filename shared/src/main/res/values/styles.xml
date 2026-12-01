@@ -4,11 +4,12 @@
     <attr name="music_selected" format="color" />
     <attr name="music_selected_edge" format="color" />
     <attr name="music_edge" format="color" />
-    <style name="MusicTheme" parent="android:style/Theme.Material.NoActionBar">
+    <style name="MusicWindowTheme" parent="android:style/Theme.Material.NoActionBar" />
+    <style name="MusicTheme" parent="MusicWindowTheme">
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowBackground">#0F141C</item>
-        <item name="android:statusBarColor">#0F141C</item>
-        <item name="android:navigationBarColor">#0F141C</item>
+        <item name="android:windowBackground">@color/music_background</item>
+        <item name="android:statusBarColor">@color/music_background</item>
+        <item name="android:navigationBarColor">@color/music_background</item>
         <item name="android:colorAccent">?attr/music_accent</item>
         <item name="music_accent">#B5CFFF</item>
         <item name="music_on_accent">#182842</item>

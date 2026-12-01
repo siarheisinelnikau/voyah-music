@@ -167,7 +167,7 @@ public final class PlayerActivity extends MusicActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        MusicIntro.onActivityStart(this, prefs.startupAnimation());
+        MusicIntroOverlay.onStart(this, prefs.startupAnimation());
         visible = true;
         followOnOpen = true;
         model.observe(this::tracks, this::renderReceiver);
@@ -192,14 +192,14 @@ public final class PlayerActivity extends MusicActivity {
         if (bound) unbindService(connection);
         bound = false;
         playback = null;
-        MusicIntro.onActivityStop(this);
+        MusicIntroOverlay.onStop(this);
         super.onStop();
     }
 
     @Override
     public void startActivityForResult(Intent intent, int requestCode, Bundle options) {
         // The installer and other screens opened from here belong to this visit, so coming back skips the intro.
-        MusicIntro.onOwnScreenOpened();
+        MusicIntroOverlay.onOwnScreenOpened();
         super.startActivityForResult(intent, requestCode, options);
     }
 
@@ -300,8 +300,9 @@ public final class PlayerActivity extends MusicActivity {
 
         stage = new FrameLayout(this);
         int art = !wide ? 44 : getResources().getConfiguration().screenHeightDp >= 590 ? 126 : 82;
-        emblem = ui.emblem(art);
-        stage.addView(emblem, new FrameLayout.LayoutParams(ui.dp(art), ui.dp(art), Gravity.CENTER));
+        emblem = ui.recordEmblem();
+        int emblemGravity = compact ? Gravity.CENTER : Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+        stage.addView(emblem, new FrameLayout.LayoutParams(ui.dp(art), ui.dp(art), emblemGravity));
         if (wide) {
             LinearLayout.LayoutParams stageParams = new LinearLayout.LayoutParams(MATCH, 0, 1f);
             stageParams.topMargin = ui.dp(8);

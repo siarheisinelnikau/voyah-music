@@ -30,7 +30,6 @@ public final class UiKit {
     public static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     public static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
 
-    public static final int BACKGROUND = 0xff0f141c;
     public static final int PANEL = 0xff17202d;
     public static final int SURFACE = 0xff192230;
     public static final int TEXT = 0xffedf2fa;
@@ -40,6 +39,7 @@ public final class UiKit {
     public enum Icon { NOTE, SEND, SETTINGS, BACK, PREVIOUS, NEXT, PLAY, PAUSE, SHUFFLE, REPEAT, REPEAT_ONE, MORE,
         CLOSE, SEARCH, FOLDER, FOLDER_ADD, SORT }
 
+    public final int background;
     public final int accent;
     public final int onAccent;
     public final int selected;
@@ -49,6 +49,7 @@ public final class UiKit {
 
     public UiKit(Context context) {
         this.context = context;
+        background = context.getColor(R.color.music_background);
         accent = role(R.attr.music_accent);
         onAccent = role(R.attr.music_on_accent);
         selected = role(R.attr.music_selected);
@@ -134,11 +135,14 @@ public final class UiKit {
         return view;
     }
 
-    public ImageView emblem(int side) {
-        ImageView view = mark(Icon.NOTE, side / 2);
+    public ImageView recordEmblem() {
+        ImageView view = new ImageView(context);
+        view.setImageResource(R.drawable.voyah_music_record);
+        view.setImageTintList(ColorStateList.valueOf(accent));
+        view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] { selected, SURFACE });
-        fill.setCornerRadius(dp(22));
-        fill.setStroke(dp(1), selectedEdge);
+        fill.setShape(GradientDrawable.OVAL);
         view.setBackground(fill);
         return view;
     }

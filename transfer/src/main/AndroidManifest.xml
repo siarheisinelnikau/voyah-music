@@ -6,7 +6,7 @@
         android:name=".TransferApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/music_data_rules"
-        android:icon="@drawable/ic_voyah_transfer"
+        android:icon="@mipmap/voyah_transfer_launcher"
         android:label="@string/transfer_name"
         android:theme="@style/MusicTheme">
         <activity android:name=".ui.TransferActivity" android:exported="true"

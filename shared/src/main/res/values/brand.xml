@@ -1,0 +1,6 @@
+<resources>
+    <color name="music_background">#0F141C</color>
+    <color name="launcher_background">#253752</color>
+    <color name="launcher_foreground">#DCE9FF</color>
+    <string name="music_note_outline" translatable="false">M45,39L77,31V66C77,74 70,80 62,80C55,80 51,76 51,71C51,64 58,59 66,59C68,59 69,59 71,60V44L51,49V73C51,80 44,86 36,86C29,86 25,82 25,77C25,70 32,65 40,65C42,65 43,65 45,66Z</string>
+</resources>
