@@ -50,8 +50,7 @@ import static app.voyahmusic.player.ui.IntroPacing.span;
  * spreads over the player from the record like a wave while the player steps back. After a cold start, and on car head
  * units, which show the plain window background on the way back instead, the backdrop covers the window from the first
  * frame, matching that background, while the player lays itself out underneath. Every intro ends with the mark flying
- * past the viewer as the iris opens from the record and the player steps forward into place. A tap runs that ending at
- * once.
+ * past the viewer as the iris opens from the record and the player steps forward into place. A tap dismisses it.
  */
 @SuppressLint("ViewConstructor") // Created in code with the activity's run settings.
 final class MusicIntro extends View {
@@ -60,51 +59,45 @@ final class MusicIntro extends View {
         private Timeline() {}
 
         /** On a return the backdrop has spread over the whole player by this time. */
-        static final float VEIL_END = 240;
-        static final float BODY_START = 120;
-        static final float BODY_VISIBLE = 440;
-        static final float SPIN_END = 1040;
+        static final float VEIL_END = 170;
+        static final float BODY_START = 0;
+        static final float BODY_VISIBLE = 235;
+        static final float SPIN_END = 790;
         /** The record turns this many times before it rests. */
-        static final float SPIN_TURNS = 1.25f;
-        static final float BARS_START = 260;
-        static final float BAR_STAGGER = 25;
-        static final float BAR_RISE = 320;
-        static final float BAR_VISIBLE = 150;
-        static final float SPREAD_END = 660;
-        static final float DANCE_START = 500;
-        static final float TITLE_START = 340;
-        static final float TITLE_VISIBLE = 600;
-        static final float RULE_START = 420;
-        static final float RULE_DRAWN = 800;
-        static final float THUMB_GONE = 1000;
-        static final float CAPTION_START = 500;
-        static final float CAPTION_VISIBLE = 760;
-        static final float GLINT_START = 400;
-        static final float GLINT_END = 1100;
-        static final float BEAT = 800;
-        static final float BEAT_SECOND = 940;
-        static final float THUMP = 180;
-        static final float CHARGE_START = 790;
-        static final float CHARGE_FULL = 900;
-        static final float CHARGE_FADE = 1000;
-        static final float CHARGE_END = 1180;
+        static final float SPIN_TURNS = 1f;
+        static final float BARS_START = 160;
+        static final float BAR_STAGGER = 18;
+        static final float BAR_RISE = 244;
+        static final float BAR_VISIBLE = 114;
+        static final float SPREAD_END = 490;
+        static final float DANCE_START = 350;
+        static final float RULE_START = 265;
+        static final float RULE_DRAWN = 590;
+        static final float THUMB_GONE = 760;
+        static final float CAPTION_START = 160;
+        static final float CAPTION_VISIBLE = 370;
+        static final float GLINT_START = 265;
+        static final float GLINT_END = 800;
+        static final float BEAT = 590;
+        static final float BEAT_SECOND = 710;
+        static final float THUMP = 125;
+        static final float CHARGE_START = 580;
+        static final float CHARGE_FULL = 675;
+        static final float CHARGE_FADE = 755;
+        static final float CHARGE_END = 860;
         /** Each bar charges this much later than the one nearer the record. */
-        static final float CHARGE_STAGGER = 28;
-        static final float PULSE_LENGTH = 420;
+        static final float CHARGE_STAGGER = 17;
+        static final float PULSE_LENGTH = 260;
         /** The mark flies past the viewer and fades between these times. */
-        static final float EXIT_START = 1380;
-        static final float EXIT_END = 1700;
+        static final float EXIT_START = 990;
+        static final float EXIT_END = 1270;
         /** The iris opens from the record onto the player between this time and the end. */
-        static final float OPEN_START = 1440;
-        static final float END = 1780;
-        /** A tap runs the ending over this time. */
-        static final float DISMISS = 340;
-        /** A point at which nearly every part is drawn, used to prepare the drawing before the intro shows. */
-        static final float WARM = 960;
+        static final float OPEN_START = 1040;
+        static final float END = 1320;
     }
 
-    private static final int STEADY_FRAMES = 6;
-    private static final long SETTLE_LIMIT_NANOS = 450_000_000L;
+    private static final int STEADY_FRAMES = 3;
+    private static final long SETTLE_LIMIT_NANOS = 150_000_000L;
     /** Beyond the slowest pace the clock allows, the intro removes itself, so it can never stay over the app. */
     private static final float WATCHDOG_SLACK_MS = 1_500f;
     private static final float CHARGE_DEPTH = .82f;
@@ -218,14 +211,10 @@ final class MusicIntro extends View {
     private IntroPacing.Clock clock;
     private long frameNanos = 16_666_667L;
     private long firstFrame = -1L;
-    private long dismissedAt = -1L;
-    private boolean dismissRequested;
     private boolean scheduled;
     private boolean finished;
     private boolean shown;
     private float introMillis;
-    /** How far a tap has run the ending, 0..1. */
-    private float dismissed;
     private final Runnable watchdog = this::finish;
 
     MusicIntro(Context context, View content, float durationScale, float heldMillis, boolean veiled,
@@ -308,8 +297,6 @@ final class MusicIntro extends View {
             introMillis = heldMillis;
         } else {
             schedule();
-            float limit = SETTLE_LIMIT_NANOS / 1_000_000f + Timeline.END * 1.5f + Timeline.DISMISS;
-            postDelayed(watchdog, (long) (limit * durationScale + WATCHDOG_SLACK_MS));
         }
     }
 
@@ -333,21 +320,19 @@ final class MusicIntro extends View {
         }
     }
 
+    @Override public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus && heldMillis < 0f) schedule();
+    }
+
     @Override public boolean onTouchEvent(MotionEvent event) {
-        // Until a returning intro draws, the player shows through it, and touches reach the player as well.
-        if (veiled && clock == null && !dismissRequested && heldMillis < 0f) return false;
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) performClick();
         return true;
     }
 
     @Override public boolean performClick() {
         super.performClick();
-        if (heldMillis >= 0f) {
-            post(this::finish);
-        } else {
-            dismissRequested = true;
-            schedule();
-        }
+        finish();
         return true;
     }
 
@@ -360,24 +345,30 @@ final class MusicIntro extends View {
     private void onFrame(long now) {
         scheduled = false;
         if (finished) return;
-        // A returning window may still be hidden when the intro starts; frames count once it shows.
-        if (getWindowVisibility() != VISIBLE) return;
-        if (clock == null && !dismissRequested) {
-            if (firstFrame < 0) firstFrame = now;
+        // Android can keep its own launch surface over the first app frames. Hold the opening composition until focus.
+        if (getWindowVisibility() != VISIBLE || (clock == null && !hasWindowFocus())) return;
+        if (clock == null) {
+            if (firstFrame < 0) {
+                firstFrame = now;
+                float limit = SETTLE_LIMIT_NANOS / 1_000_000f + Timeline.END * 1.5f;
+                postDelayed(watchdog, (long) (limit * durationScale + WATCHDOG_SLACK_MS));
+            }
             // A returning window already shows the player, so its intro starts with the first visible frame.
             if (veiled || settle.onFrame(now) || now - firstFrame >= SETTLE_LIMIT_NANOS) {
                 clock = new IntroPacing.Clock(frameNanos, (long) (Timeline.END * durationScale * 1_000_000L));
+            } else {
+                schedule();
+                return;
             }
         }
-        if (clock != null) introMillis = clock.onFrame(now) / 1_000_000f / durationScale;
-        if (dismissRequested) {
-            if (dismissedAt < 0) dismissedAt = now;
-            dismissed = clamp((now - dismissedAt) / (Timeline.DISMISS * durationScale * 1_000_000f));
+        introMillis = clock.onFrame(now) / 1_000_000f / durationScale;
+        if (introMillis >= Timeline.END) {
+            finish();
+            return;
         }
-        placeContent(clock != null || dismissRequested ? contentDepth(introMillis) : veiled ? 0f : 1f);
+        placeContent(contentDepth(introMillis));
         invalidate();
-        if (introMillis >= Timeline.END || dismissed >= 1f) finish();
-        else schedule();
+        schedule();
     }
 
     void finish() {
@@ -393,7 +384,7 @@ final class MusicIntro extends View {
     /** How far the player stands back: it steps back while the backdrop spreads and forward while the iris opens. */
     private float contentDepth(float t) {
         float closed = veiled ? ease(t, 0f, Timeline.VEIL_END) : 1f;
-        float opened = Easing.DECELERATE.at(Math.max(span(t, Timeline.OPEN_START, Timeline.END), dismissed));
+        float opened = Easing.DECELERATE.at(span(t, Timeline.OPEN_START, Timeline.END));
         return Math.min(closed, 1f - opened);
     }
 
@@ -436,7 +427,7 @@ final class MusicIntro extends View {
         float titleHeight = titleMetrics.descent - titleMetrics.ascent;
         float captionHeight = captionMetrics.descent - captionMetrics.ascent;
 
-        markHeight = Math.min(dp(150), Math.min(height * .40f, width * .30f));
+        markHeight = Math.min(dp(172), Math.min(height * .40f, width * .30f));
         markScale = markHeight / HEIGHT;
         if (markScale > 0f) buildLayers(Math.min(markScale * LAYER_DETAIL, 6f));
         centerX = width / 2f;
@@ -469,22 +460,12 @@ final class MusicIntro extends View {
     }
 
     @Override protected void onDraw(Canvas canvas) {
-        if (clock == null && heldMillis < 0f && !dismissRequested) {
-            // A returning player stays on screen as it was left until its window shows.
-            if (veiled) return;
-            // Drawn once per frame under the opaque backdrop while frames settle, so that the first visible
-            // frames do not pay for shaders, paths and text.
-            drawIntro(canvas, Timeline.WARM, 0f, 1f);
-            drawBackdrop(canvas, 0f);
-            return;
-        }
         float t = introMillis;
         float closed = veiled ? ease(t, 0f, Timeline.VEIL_END) : 1f;
-        float open = Easing.STANDARD.at(Math.max(span(t, Timeline.OPEN_START, Timeline.END), dismissed));
+        float open = Easing.STANDARD.at(span(t, Timeline.OPEN_START, Timeline.END));
         if (closed < 1f) drawWave(canvas, closed * (1f - open));
         else drawBackdrop(canvas, open);
-        drawIntro(canvas, t, Math.max(span(t, Timeline.EXIT_START, Timeline.EXIT_END), dismissed),
-                closed * (1f - open));
+        drawIntro(canvas, t, span(t, Timeline.EXIT_START, Timeline.EXIT_END), closed, 1f - open);
     }
 
     /** The backdrop spreading from the record over the player: {@code reach} 0 shows the player, 1 covers it all. */
@@ -518,15 +499,14 @@ final class MusicIntro extends View {
 
     /**
      * The mark, the name and the corner lights at intro time {@code t}. {@code leave} runs the exit from 0 to 1
-     * and {@code lights} dims the corner lights while the player shows around the backdrop.
+     * while {@code entry} reveals the scene on a warm return and {@code lights} dims the corner lights during handoff.
      */
-    private void drawIntro(Canvas canvas, float t, float leave, float lights) {
-        if (t <= Timeline.BODY_START || markScale <= 0f) return;
-        float out = 1f - Easing.STANDARD.at(leave);
+    private void drawIntro(Canvas canvas, float t, float leave, float entry, float lights) {
+        if (markScale <= 0f) return;
+        float out = entry * (1f - Easing.STANDARD.at(leave));
         if (out <= 0f) return;
-        float reveal = ease(t, Timeline.BODY_START, Timeline.BODY_VISIBLE);
+        float reveal = .84f + .16f * ease(t, Timeline.BODY_START, Timeline.BODY_VISIBLE);
         float charge = charge(t);
-        float titleAlpha = ease(t, Timeline.TITLE_START, Timeline.TITLE_VISIBLE);
         float captionAlpha = ease(t, Timeline.CAPTION_START, Timeline.CAPTION_VISIBLE);
         float thump = .028f * bump(span(t, Timeline.BEAT, Timeline.BEAT + Timeline.THUMP))
                 + .016f * bump(span(t, Timeline.BEAT_SECOND, Timeline.BEAT_SECOND + Timeline.THUMP));
@@ -569,15 +549,12 @@ final class MusicIntro extends View {
         float glint = t >= Timeline.GLINT_START && t <= Timeline.GLINT_END
                 ? -60f + 280f * span(t, Timeline.GLINT_START, Timeline.GLINT_END) : Float.NaN;
         drawBars(canvas, t, out, thump, glint);
-        if (reveal > 0f) drawRecord(canvas, t, reveal, out, charge, glint);
+        drawRecord(canvas, t, reveal, out, charge, glint);
         canvas.restore();
 
-        if (titleAlpha > 0f) {
-            titlePaint.setColor(mix(UiKit.TEXT, accent, charge * .85f));
-            titlePaint.setAlpha(alpha255(titleAlpha * out));
-            canvas.drawText(shownTitle, centerX - titleWidth / 2f,
-                    titleTop + dp(6) * (1f - titleAlpha) - titleAscent, titlePaint);
-        }
+        titlePaint.setColor(mix(UiKit.TEXT, accent, charge * .85f));
+        titlePaint.setAlpha(alpha255(out));
+        canvas.drawText(shownTitle, centerX - titleWidth / 2f, titleTop - titleAscent, titlePaint);
         drawProgress(canvas, t, charge, out);
         if (captionAlpha > 0f) {
             captionPaint.setColor(UiKit.MUTED);
@@ -780,7 +757,7 @@ final class MusicIntro extends View {
 
     /** The playback bar under the name: it fills from the left behind a thumb that leaves once it is full. */
     private void drawProgress(Canvas canvas, float t, float charge, float out) {
-        float track = ease(t, Timeline.RULE_START, Timeline.RULE_START + 220f);
+        float track = ease(t, Timeline.RULE_START, Timeline.RULE_START + 170f);
         if (track <= 0f) return;
         float left = centerX - ruleWidth / 2f;
         fill.setColorFilter(null);

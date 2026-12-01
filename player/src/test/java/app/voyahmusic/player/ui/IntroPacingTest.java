@@ -141,11 +141,12 @@ public class IntroPacingTest {
         assertTrue(MusicIntro.Timeline.EXIT_START < MusicIntro.Timeline.OPEN_START);
         assertTrue(MusicIntro.Timeline.OPEN_START < MusicIntro.Timeline.EXIT_END);
         assertTrue(MusicIntro.Timeline.EXIT_END < MusicIntro.Timeline.END);
-        assertTrue(MusicIntro.Timeline.END <= 1_800f);
-        // The dance starts once the bars have risen, and the thumb is still on the bar at the warm-up point.
+        assertTrue(MusicIntro.Timeline.END >= 1_000f);
+        assertTrue(MusicIntro.Timeline.END <= 1_500f);
+        // The bar dance starts during the entrance and the thumb fades by the end of the record spin.
         assertTrue(MusicIntro.Timeline.BARS_START + 120f < MusicIntro.Timeline.DANCE_START);
-        assertTrue(MusicIntro.Timeline.RULE_DRAWN < MusicIntro.Timeline.WARM);
-        assertTrue(MusicIntro.Timeline.WARM < MusicIntro.Timeline.THUMB_GONE);
+        assertTrue(MusicIntro.Timeline.RULE_DRAWN < MusicIntro.Timeline.THUMB_GONE);
+        assertTrue(MusicIntro.Timeline.THUMB_GONE < MusicIntro.Timeline.SPIN_END);
     }
 
     @Test public void aBeatRisesQuicklyAndFadesOut() {

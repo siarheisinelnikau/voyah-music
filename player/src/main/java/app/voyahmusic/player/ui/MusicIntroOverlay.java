@@ -28,8 +28,7 @@ final class MusicIntroOverlay {
         if (held < 0f && scale <= 0f) return;
 
         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
-        View previous = decor.findViewWithTag(TAG);
-        if (previous instanceof MusicIntro intro) intro.finish();
+        dismiss(activity);
 
         // A task snapshot can show the previous view. Head units and new windows use the launch background.
         boolean veiled = held < 0f && decor.isAttachedToWindow() && !interrupted
@@ -40,6 +39,13 @@ final class MusicIntroOverlay {
         intro.setTag(TAG);
         decor.addView(intro, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    static boolean dismiss(Activity activity) {
+        View decor = activity.getWindow().peekDecorView();
+        if (decor == null || !(decor.findViewWithTag(TAG) instanceof MusicIntro intro)) return false;
+        intro.finish();
+        return true;
     }
 
     static void onStop(Activity activity) {

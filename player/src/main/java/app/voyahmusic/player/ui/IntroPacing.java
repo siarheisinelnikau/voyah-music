@@ -2,7 +2,7 @@ package app.voyahmusic.player.ui;
 
 /**
  * Timing for the startup intro, free of Android types so that it runs in JVM tests. The pacing follows the
- * Open Voyah Controls startup intro: wait for steady frames, then never let one late frame skip a stage.
+ * Open Voyah Controls startup intro: hold the opening composition until frames are steady, then limit stage skips.
  */
 final class IntroPacing {
     private IntroPacing() {}
@@ -116,8 +116,7 @@ final class IntroPacing {
 
     /**
      * Decides when frames arrive steadily enough for the intro to begin. A cold start lays out the whole app
-     * under the intro, and an intro started during those frames stutters; until then the intro shows only the
-     * backdrop, which matches the window background.
+     * under the intro. Holding the opening composition during those frames avoids a stuttering entrance.
      */
     static final class Settle {
         private final long allowedGap;

@@ -24,6 +24,7 @@ import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -218,6 +219,7 @@ public final class PlayerActivity extends MusicActivity {
 
     @Override
     public void onBackPressed() {
+        if (MusicIntroOverlay.dismiss(this)) return;
         if (!settings && !receiving && searchOpen) {
             closeSearch(true);
         } else if (receiving) {
@@ -229,6 +231,12 @@ public final class PlayerActivity extends MusicActivity {
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_ESCAPE && MusicIntroOverlay.dismiss(this)) return true;
+        return super.onKeyUp(keyCode, event);
     }
 
     private void openReceiver() {
