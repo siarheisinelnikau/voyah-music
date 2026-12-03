@@ -123,36 +123,14 @@ public class IntroPacingTest {
         assertEquals(2_000_000_000L - planned / 2, intro);
     }
 
-    @Test public void musicStagesPlayInOrderAndTheEntranceEndsBeforeTheHold() {
-        assertTrue(MusicIntro.Timeline.BODY_START < MusicIntro.Timeline.BODY_VISIBLE);
-        // The playback bar fills up to the first beat, and the charge lands with it.
-        assertTrue(Math.abs(MusicIntro.Timeline.RULE_DRAWN - MusicIntro.Timeline.BEAT) <= 40f);
-        assertTrue(Math.abs(MusicIntro.Timeline.CHARGE_START - MusicIntro.Timeline.BEAT) <= 40f);
-        assertTrue(MusicIntro.Timeline.BEAT < MusicIntro.Timeline.BEAT_SECOND);
-        assertTrue(MusicIntro.Timeline.SPREAD_END < MusicIntro.Timeline.BEAT);
-        float lastBar = MusicIntro.Timeline.BARS_START + 5 * MusicIntro.Timeline.BAR_STAGGER
-                + MusicIntro.Timeline.BAR_RISE;
-        assertTrue(lastBar < MusicIntro.Timeline.BEAT);
-        float charged = MusicIntro.Timeline.CHARGE_END + 5 * MusicIntro.Timeline.CHARGE_STAGGER;
-        float pulses = MusicIntro.Timeline.BEAT_SECOND + MusicIntro.Timeline.PULSE_LENGTH;
-        float settled = Math.max(MusicIntro.Timeline.SPIN_END, MusicIntro.Timeline.GLINT_END);
-        assertTrue(Math.max(charged, Math.max(pulses, settled)) < MusicIntro.Timeline.EXIT_START);
-        // The iris opens while the mark flies off, and the whole intro stays short enough to play on every return.
-        assertTrue(MusicIntro.Timeline.EXIT_START < MusicIntro.Timeline.OPEN_START);
-        assertTrue(MusicIntro.Timeline.OPEN_START < MusicIntro.Timeline.EXIT_END);
-        assertTrue(MusicIntro.Timeline.EXIT_END < MusicIntro.Timeline.END);
-        assertTrue(MusicIntro.Timeline.END >= 1_000f);
-        assertTrue(MusicIntro.Timeline.END <= 1_500f);
-        // The bar dance starts during the entrance and the thumb fades by the end of the record spin.
-        assertTrue(MusicIntro.Timeline.BARS_START + 120f < MusicIntro.Timeline.DANCE_START);
-        assertTrue(MusicIntro.Timeline.RULE_DRAWN < MusicIntro.Timeline.THUMB_GONE);
-        assertTrue(MusicIntro.Timeline.THUMB_GONE < MusicIntro.Timeline.SPIN_END);
-    }
-
-    @Test public void aBeatRisesQuicklyAndFadesOut() {
-        assertEquals(0f, MusicIntro.bump(0f), 0f);
-        assertEquals(1f, MusicIntro.bump(.3f), 1e-4f);
-        assertTrue(MusicIntro.bump(.15f) > MusicIntro.bump(.65f));
-        assertEquals(0f, MusicIntro.bump(1f), 0f);
+    @Test public void theOpeningStartsAfterNeedleContactAndRevealsTheWholePlayer() {
+        float release = MusicIntroScene.RELEASE;
+        float end = MusicIntroScene.END;
+        assertTrue(MusicIntroScene.NEEDLE_CONTACT + 500f < release);
+        assertTrue(end - release >= 500f);
+        assertTrue(end >= 1_600f && end <= 2_200f);
+        assertEquals(0f, MusicIntroScene.opening(release - 20f), 0f);
+        assertEquals(.5f, MusicIntroScene.opening((release + end) / 2f), 1e-6f);
+        assertEquals(1f, MusicIntroScene.opening(end), 0f);
     }
 }

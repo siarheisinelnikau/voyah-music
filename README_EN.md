@@ -11,7 +11,7 @@ A companion app for [Open Voyah Controls](https://github.com/siarheisinelnikau/o
 - The list scrolls to the playing track by itself, and the player draws the sound as a spectrum or a wave while it plays.
 - Skip and pause tracks with the steering wheel keys; through Open Voyah Controls the player also appears in the home screen media card.
 - Before sending, the phone checks the files with the car: tracks the car already has are not sent again, and for files with the same name you choose **Replace**, **Keep both**, or **Skip**.
-- The player opens with a short animation in the Open Voyah Controls style. Clear **Show splash screen on launch** in Settings to open the player directly.
+- A needle drops onto a spinning record, setting the equalizer in motion before the player opens. Clear **Show splash screen on launch** in Settings to open the player directly.
 
 ![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
 
