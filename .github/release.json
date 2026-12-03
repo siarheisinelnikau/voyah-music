@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.10",
-  "title": "Voyah Music 0.2.10",
-  "notes": "Voyah Music and Mazda EZ-6 Music have a more readable launch animation on the car display. A larger vinyl record spins up, the tonearm drops, and the equalizer responds in distinct beats. An expanding ring reveals the player underneath. Tap the splash or press Back or Escape to skip it. The splash setting and Android's reduced-motion preference still apply.\n\nInstall **VoyahMusic-v0.2.10.apk** on Voyah, **MazdaEZ6Music-v0.2.10.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.10.apk** on your Android phone. Android 9 or later is required.",
-  "commit": "cb485685cba74371a3b40c4f68323ad5dcbe7061",
-  "version_code": 12,
+  "tag": "v0.2.11",
+  "title": "Voyah Music 0.2.11",
+  "notes": "Choose **Dark** or **Light** in **Settings → Appearance** in Voyah Music, Mazda EZ-6 Music, and Voyah Music Transfer. Dark is the default, and the Graphite or Amber accent remains a separate choice. Your theme is restored after restarting and applies to the player launch scene, menus, settings, and the phone's QR scanner.\n\nInstall **VoyahMusic-v0.2.11.apk** on Voyah, **MazdaEZ6Music-v0.2.11.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.11.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "6fd725088a5051784f9f88f658a8fa7808bcb1f1",
+  "version_code": 13,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.10.apk"
+      "name": "VoyahMusic-v0.2.11.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.10.apk"
+      "name": "MazdaEZ6Music-v0.2.11.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.10.apk"
+      "name": "VoyahMusicTransfer-v0.2.11.apk"
     }
   ]
 }
