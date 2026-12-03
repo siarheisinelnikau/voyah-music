@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.9",
-  "title": "Voyah Music 0.2.9",
-  "notes": "The launch animation now opens on a vinyl record and the player name. The record spins up, drives a pair of equalizers, and opens an iris into your library. The shorter sequence waits until the player window is visible. Tap the splash or press Back or Escape to dismiss it immediately.\n\nInstall **VoyahMusic-v0.2.9.apk** on Voyah, **MazdaEZ6Music-v0.2.9.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.9.apk** on your Android phone. Android 9 or later is required.",
-  "commit": "f96cb4f4d27d9fbb25d8d23a68b7d4d69c74a917",
-  "version_code": 11,
+  "tag": "v0.2.10",
+  "title": "Voyah Music 0.2.10",
+  "notes": "Voyah Music and Mazda EZ-6 Music have a more readable launch animation on the car display. A larger vinyl record spins up, the tonearm drops, and the equalizer responds in distinct beats. An expanding ring reveals the player underneath. Tap the splash or press Back or Escape to skip it. The splash setting and Android's reduced-motion preference still apply.\n\nInstall **VoyahMusic-v0.2.10.apk** on Voyah, **MazdaEZ6Music-v0.2.10.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.10.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "cb485685cba74371a3b40c4f68323ad5dcbe7061",
+  "version_code": 12,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.9.apk"
+      "name": "VoyahMusic-v0.2.10.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.9.apk"
+      "name": "MazdaEZ6Music-v0.2.10.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.9.apk"
+      "name": "VoyahMusicTransfer-v0.2.10.apk"
     }
   ]
 }
