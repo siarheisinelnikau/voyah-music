@@ -1,18 +1,18 @@
 {
-  "tag": "v0.2.11",
-  "title": "Voyah Music 0.2.11",
-  "notes": "Choose **Dark** or **Light** in **Settings → Appearance** in Voyah Music, Mazda EZ-6 Music, and Voyah Music Transfer. Dark is the default, and the Graphite or Amber accent remains a separate choice. Your theme is restored after restarting and applies to the player launch scene, menus, settings, and the phone's QR scanner.\n\nInstall **VoyahMusic-v0.2.11.apk** on Voyah, **MazdaEZ6Music-v0.2.11.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.11.apk** on your Android phone. Android 9 or later is required.",
-  "commit": "6fd725088a5051784f9f88f658a8fa7808bcb1f1",
-  "version_code": 13,
+  "tag": "v0.2.12",
+  "title": "Voyah Music 0.2.12",
+  "notes": "Voyah Music and Mazda EZ-6 Music now let you choose the startup animation in **Settings → Appearance**. **Classic** is the default compact record. **Large** shows the bigger record with a moving tonearm. The style survives a restart and is remembered when you turn off **Show splash screen on launch**.\n\nInstall **VoyahMusic-v0.2.12.apk** on Voyah, **MazdaEZ6Music-v0.2.12.apk** on Mazda EZ-6, or **VoyahMusicTransfer-v0.2.12.apk** on your Android phone. Android 9 or later is required.",
+  "commit": "08b7fb5391d68cc885b60d4d591470a344238f8f",
+  "version_code": 14,
   "assets": [
     {
-      "name": "VoyahMusic-v0.2.11.apk"
+      "name": "VoyahMusic-v0.2.12.apk"
     },
     {
-      "name": "MazdaEZ6Music-v0.2.11.apk"
+      "name": "MazdaEZ6Music-v0.2.12.apk"
     },
     {
-      "name": "VoyahMusicTransfer-v0.2.11.apk"
+      "name": "VoyahMusicTransfer-v0.2.12.apk"
     }
   ]
 }
