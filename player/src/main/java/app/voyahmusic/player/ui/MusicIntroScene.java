@@ -49,6 +49,9 @@ final class MusicIntroScene {
     private final Bitmap vinyl;
     private final int background;
     private final int accent;
+    private final int textColor;
+    private final int coolSignal;
+    private final int warmSignal;
     private final String title;
     private final Shader iris;
     private Shader ambient;
@@ -71,6 +74,9 @@ final class MusicIntroScene {
         UiKit ui = new UiKit(context);
         background = ui.background;
         accent = ui.accent;
+        textColor = ui.textColor;
+        coolSignal = ui.light ? blend(textColor, accent, .70f) : SILVER;
+        warmSignal = ui.light ? 0xff875719 : GOLD;
         title = context.getString(R.string.player_name);
         vinyl = BitmapFactory.decodeResource(context.getResources(), R.drawable.startup_vinyl);
         titlePaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -101,12 +107,12 @@ final class MusicIntroScene {
         shownTitle = TextUtils.ellipsize(title, titlePaint, meterWidth, TextUtils.TruncateAt.END).toString();
 
         reach = (float) Math.hypot(Math.max(recordX, width - recordX), Math.max(recordY, height - recordY));
-        int glow = blend(SILVER, accent, .24f);
+        int glow = blend(coolSignal, accent, .24f);
         ambient = new RadialGradient(recordX, recordY, Math.max(1f, radius * 2.15f),
                 new int[] {alpha(glow, .24f), alpha(glow, .09f), alpha(glow, 0f)},
                 new float[] {0f, .52f, 1f}, Shader.TileMode.CLAMP);
         equalizer = new LinearGradient(0f, meterY - Math.max(1f, meterHeight), 0f, meterY,
-                new int[] {GOLD, SILVER, blend(background, SILVER, .54f)},
+                new int[] {warmSignal, coolSignal, blend(background, coolSignal, .64f)},
                 new float[] {0f, .44f, 1f}, Shader.TileMode.CLAMP);
     }
 
@@ -198,7 +204,7 @@ final class MusicIntroScene {
     }
 
     private void drawSignal(Canvas canvas, float time, float opacity) {
-        titlePaint.setColor(alpha(UiKit.TEXT, opacity));
+        titlePaint.setColor(alpha(textColor, opacity));
         canvas.drawText(shownTitle, titleX, titleY, titlePaint);
         float step = meterWidth / BAR_LEVELS.length;
         float barWidth = step * .50f;
@@ -225,7 +231,7 @@ final class MusicIntroScene {
         fill.setColor(alpha(accent, .30f * visibility));
         canvas.drawCircle(recordX, recordY, at, fill);
         fill.setStrokeWidth(Math.max(1f, radius * .016f));
-        fill.setColor(alpha(SILVER, visibility));
+        fill.setColor(alpha(coolSignal, visibility));
         canvas.drawCircle(recordX, recordY, at, fill);
         fill.setStyle(Paint.Style.FILL);
     }

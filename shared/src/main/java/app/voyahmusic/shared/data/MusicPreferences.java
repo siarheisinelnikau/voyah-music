@@ -22,6 +22,14 @@ public final class MusicPreferences {
         values.edit().putString("language", value).apply();
     }
 
+    public boolean lightTheme() {
+        return values.getBoolean("light_theme", false);
+    }
+
+    public void lightTheme(boolean enabled) {
+        values.edit().putBoolean("light_theme", enabled).apply();
+    }
+
     public boolean amber() {
         return values.getBoolean("amber", false);
     }

@@ -4,6 +4,9 @@
     <string name="settings">Настройки</string>
     <string name="appearance">Оформление</string>
     <string name="theme">Тема</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_accent">Цвет акцента</string>
     <string name="graphite">Графит</string>
     <string name="amber">Янтарная</string>
     <string name="language">Язык</string>

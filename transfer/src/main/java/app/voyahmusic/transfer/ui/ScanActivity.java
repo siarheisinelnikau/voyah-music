@@ -47,7 +47,7 @@ public final class ScanActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle saved) {
-        setTheme(new MusicPreferences(this).amber() ? R.style.MusicTheme_Amber : R.style.MusicTheme);
+        setTheme(UiKit.theme(new MusicPreferences(this)));
         super.onCreate(saved);
         UiKit ui = new UiKit(this);
         LinearLayout page = ui.column();
@@ -57,9 +57,9 @@ public final class ScanActivity extends Activity {
         header.addView(ui.iconButton(UiKit.Icon.BACK, getText(R.string.back), false, this::finish),
                 ui.dp(48), ui.dp(48));
         ui.gap(header, 10);
-        header.addView(ui.text(getText(R.string.scan_qr), 23, UiKit.TEXT, true), ui.weighted());
+        header.addView(ui.text(getText(R.string.scan_qr), 23, ui.textColor, true), ui.weighted());
         ui.add(page, header, UiKit.MATCH, UiKit.WRAP, 0);
-        status = ui.text(getText(R.string.scan_hint), 16, UiKit.MUTED, false);
+        status = ui.text(getText(R.string.scan_hint), 16, ui.muted, false);
         ui.add(page, status, UiKit.MATCH, UiKit.WRAP, 15);
         surface = new SurfaceView(this);
         frame = new FrameLayout(this);

@@ -11,7 +11,6 @@ import android.content.ServiceConnection;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
-import android.graphics.drawable.RippleDrawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -293,7 +292,7 @@ public final class PlayerActivity extends MusicActivity {
 
     private LinearLayout playerCard(boolean compact, boolean narrow, boolean wide) {
         LinearLayout card = ui.card(compact ? 12 : 22);
-        card.setBackground(ui.box(UiKit.PANEL, ui.selectedEdge, 22));
+        card.setBackground(ui.box(ui.panel, ui.selectedEdge, 22));
         LinearLayout metadata = card;
         LinearLayout summary = null;
         if (!wide) {
@@ -324,7 +323,7 @@ public final class PlayerActivity extends MusicActivity {
         FrameLayout.LayoutParams visualParams = new FrameLayout.LayoutParams(MATCH, MATCH);
         visualParams.setMargins(ui.dp(8), ui.dp(4), ui.dp(8), ui.dp(4));
         stage.addView(visualizer, visualParams);
-        title = ui.text("", compact ? 21 : 29, UiKit.TEXT, true);
+        title = ui.text("", compact ? 21 : 29, ui.textColor, true);
         title.setGravity(wide ? Gravity.CENTER : Gravity.START);
         ui.truncate(title, compact ? 1 : 2);
         // The title keeps the height of its longest form, so a track with a shorter title does not move the card;
@@ -332,7 +331,7 @@ public final class PlayerActivity extends MusicActivity {
         title.setMinLines(compact ? 1 : 2);
         if (!compact) title.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         ui.add(metadata, title, MATCH, WRAP, !wide ? 4 : compact ? 10 : 20);
-        artist = ui.text("", 15, UiKit.MUTED, false);
+        artist = ui.text("", 15, ui.muted, false);
         artist.setGravity(wide ? Gravity.CENTER : Gravity.START);
         ui.truncate(artist, 1);
         ui.add(metadata, artist, MATCH, WRAP, wide ? 6 : 4);
@@ -361,8 +360,8 @@ public final class PlayerActivity extends MusicActivity {
         ui.add(card, seek, MATCH, ui.dp(wide ? 38 : 30), compact ? 4 : 10);
         LinearLayout timestamps = ui.row();
         timestamps.setPadding(ui.dp(5), 0, ui.dp(5), 0);
-        elapsed = ui.text("0:00", 14, UiKit.MUTED, false);
-        total = ui.text("0:00", 14, UiKit.MUTED, false);
+        elapsed = ui.text("0:00", 14, ui.muted, false);
+        total = ui.text("0:00", 14, ui.muted, false);
         timestamps.addView(elapsed, ui.weighted());
         timestamps.addView(total, WRAP, WRAP);
         ui.add(card, timestamps, MATCH, WRAP, 0);
@@ -390,7 +389,7 @@ public final class PlayerActivity extends MusicActivity {
         ui.gap(controls, narrow ? 4 : 6);
         controls.addView(repeat, ui.dp(touch), ui.dp(48));
         ui.add(card, controls, MATCH, WRAP, !wide ? 6 : compact ? 10 : 16);
-        problem = ui.text(getText(R.string.playback_error), 14, UiKit.ERROR, false);
+        problem = ui.text(getText(R.string.playback_error), 14, ui.error, false);
         problem.setVisibility(View.GONE);
         ui.add(card, problem, MATCH, WRAP, 9);
         return card;
@@ -430,7 +429,7 @@ public final class PlayerActivity extends MusicActivity {
             ui.gap(header, 8);
         }
         // The weighted space also lets the search field expand to the left.
-        libraryTitle = ui.text("", singleRow ? 24 : 20, UiKit.TEXT, true);
+        libraryTitle = ui.text("", singleRow ? 24 : 20, ui.textColor, true);
         ui.truncate(libraryTitle, 1);
         header.addView(libraryTitle, ui.weighted());
         ui.gap(header, 8);
@@ -485,9 +484,9 @@ public final class PlayerActivity extends MusicActivity {
         LinearLayout empty = ui.column();
         empty.setGravity(Gravity.CENTER);
         empty.setPadding(ui.dp(8), ui.dp(5), ui.dp(8), ui.dp(5));
-        emptyTitle = ui.text("", 19, UiKit.TEXT, true);
+        emptyTitle = ui.text("", 19, ui.textColor, true);
         emptyTitle.setGravity(Gravity.CENTER);
-        emptyHint = ui.text("", 15, UiKit.MUTED, false);
+        emptyHint = ui.text("", 15, ui.muted, false);
         emptyHint.setGravity(Gravity.CENTER);
         ui.add(empty, emptyTitle, MATCH, WRAP, 0);
         ui.add(empty, emptyHint, MATCH, WRAP, 7);
@@ -506,18 +505,18 @@ public final class PlayerActivity extends MusicActivity {
         searchMotion = null;
         if (previous != null) previous.cancel();
         searchBox = new FrameLayout(this);
-        searchBox.setBackground(ui.actionBackground(UiKit.SURFACE, ui.edge, 14));
+        searchBox.setBackground(ui.actionBackground(ui.surface, ui.edge, 14));
         searchBox.setContentDescription(getText(R.string.search_open));
         searchBox.setTooltipText(getText(R.string.search_open));
         searchBox.setOnClickListener(view -> openSearch(true, true));
         ImageView mark = new ImageView(this);
-        mark.setImageDrawable(ui.glyph(UiKit.Icon.SEARCH, UiKit.TEXT, 22));
+        mark.setImageDrawable(ui.glyph(UiKit.Icon.SEARCH, ui.textColor, 22));
         mark.setScaleType(ImageView.ScaleType.CENTER);
         searchBox.addView(mark, new FrameLayout.LayoutParams(ui.dp(48), ui.dp(48), Gravity.START | Gravity.CENTER_VERTICAL));
         searchField = new EditText(this);
-        searchField.setTextColor(UiKit.TEXT);
+        searchField.setTextColor(ui.textColor);
         searchField.setTextSize(16);
-        searchField.setHintTextColor(UiKit.MUTED);
+        searchField.setHintTextColor(ui.muted);
         searchField.setHint(R.string.search_library);
         searchField.setSingleLine();
         searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
@@ -546,9 +545,9 @@ public final class PlayerActivity extends MusicActivity {
         field.leftMargin = ui.dp(44);
         searchBox.addView(searchField, field);
         searchClose = new ImageButton(this);
-        searchClose.setImageDrawable(ui.glyph(UiKit.Icon.CLOSE, UiKit.TEXT, 20));
+        searchClose.setImageDrawable(ui.glyph(UiKit.Icon.CLOSE, ui.textColor, 20));
         searchClose.setScaleType(ImageView.ScaleType.CENTER);
-        searchClose.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30ffffff), null, ui.box(0xffffffff, 0, 12)));
+        searchClose.setBackground(ui.controlRipple(12));
         searchClose.setContentDescription(getText(R.string.search_close));
         searchClose.setTooltipText(getText(R.string.search_close));
         searchClose.setOnClickListener(view -> closeSearch(true));
@@ -915,8 +914,8 @@ public final class PlayerActivity extends MusicActivity {
 
     private void option(ImageButton button, boolean active, UiKit.Icon icon, int description) {
         button.setSelected(active);
-        button.setImageDrawable(ui.glyph(icon, active ? ui.accent : UiKit.TEXT, 21));
-        button.setBackground(ui.actionBackground(active ? ui.selected : UiKit.SURFACE, active ? ui.selectedEdge : ui.edge, 14));
+        button.setImageDrawable(ui.glyph(icon, active ? ui.accent : ui.textColor, 21));
+        button.setBackground(ui.actionBackground(active ? ui.selected : ui.surface, active ? ui.selectedEdge : ui.edge, 14));
         button.setContentDescription(getText(description));
         button.setTooltipText(getText(description));
     }
@@ -980,7 +979,7 @@ public final class PlayerActivity extends MusicActivity {
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (!receiving || receiveBody == null) return;
         receiveBody.removeAllViews();
-        TextView instructions = ui.text(getText(R.string.receive_instructions), 17, UiKit.MUTED, false);
+        TextView instructions = ui.text(getText(R.string.receive_instructions), 17, ui.muted, false);
         instructions.setLineSpacing(ui.dp(4), 1f);
         ui.add(receiveBody, instructions, MATCH, WRAP, 0);
         if (waiting) {
@@ -994,9 +993,9 @@ public final class PlayerActivity extends MusicActivity {
             case NO_NETWORK -> R.string.receive_no_wifi;
             case FAILED -> R.string.receive_failed;
         };
-        ui.add(receiveBody, ui.text(getText(notice), 16, waiting ? ui.accent : UiKit.TEXT, true), MATCH, WRAP, 18);
+        ui.add(receiveBody, ui.text(getText(notice), 16, waiting ? ui.accent : ui.textColor, true), MATCH, WRAP, 18);
         if (!state.latest().isEmpty()) {
-            TextView done = ui.text(getString(R.string.received_track, state.latest()), 15, UiKit.MUTED, false);
+            TextView done = ui.text(getString(R.string.received_track, state.latest()), 15, ui.muted, false);
             done.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             ui.add(receiveBody, done, MATCH, WRAP, 10);
         }
@@ -1005,10 +1004,10 @@ public final class PlayerActivity extends MusicActivity {
                     () -> model.startReceiving(state.link())), WRAP, WRAP, 16);
         }
         if (!state.phones().isEmpty()) {
-            ui.add(receiveBody, ui.text(getText(R.string.trusted_phones), 17, UiKit.TEXT, true), MATCH, WRAP, 18);
+            ui.add(receiveBody, ui.text(getText(R.string.trusted_phones), 17, ui.textColor, true), MATCH, WRAP, 18);
             for (TrustedPhones.Phone phone : state.phones()) {
                 LinearLayout row = ui.row();
-                row.addView(ui.text(phone.name(), 15, UiKit.MUTED, true), ui.weighted());
+                row.addView(ui.text(phone.name(), 15, ui.muted, true), ui.weighted());
                 ui.gap(row, 8);
                 row.addView(ui.button(getText(R.string.forget_phone), false, () -> forget(phone)), WRAP, WRAP);
                 ui.add(receiveBody, row, MATCH, WRAP, 6);
@@ -1020,7 +1019,7 @@ public final class PlayerActivity extends MusicActivity {
         LinearLayout card = ui.card(14);
         card.setBackground(ui.box(ui.selected, ui.selectedEdge, 14));
         ui.add(card, ui.text(getString(R.string.approve_phone, state.request().name(), state.request().digits()),
-                18, UiKit.TEXT, true), MATCH, WRAP, 0);
+                18, ui.textColor, true), MATCH, WRAP, 0);
         LinearLayout actions = ui.row();
         actions.addView(ui.button(getText(R.string.deny), false, () -> model.decide(state.request(), false)), ui.weighted());
         ui.gap(actions, 8);
@@ -1078,9 +1077,9 @@ public final class PlayerActivity extends MusicActivity {
 
     private LinearLayout receiveValue(int label, String value) {
         LinearLayout box = ui.card(16);
-        box.setBackground(ui.box(UiKit.SURFACE, ui.edge, 14));
-        ui.add(box, ui.text(getText(label), 14, UiKit.MUTED, true), MATCH, WRAP, 0);
-        TextView number = ui.text(value, 28, UiKit.TEXT, true);
+        box.setBackground(ui.box(ui.surface, ui.edge, 14));
+        ui.add(box, ui.text(getText(label), 14, ui.muted, true), MATCH, WRAP, 0);
+        TextView number = ui.text(value, 28, ui.textColor, true);
         number.setTypeface(Typeface.MONOSPACE);
         number.setTextIsSelectable(true);
         ui.add(box, number, MATCH, WRAP, 8);
@@ -1152,14 +1151,14 @@ public final class PlayerActivity extends MusicActivity {
             row.addView(mark, ui.dp(30), ui.dp(36));
             ui.gap(row, 8);
             LinearLayout description = ui.column();
-            name = ui.text("", 17, UiKit.TEXT, true);
-            metadata = ui.text("", 14, UiKit.MUTED, false);
+            name = ui.text("", 17, ui.textColor, true);
+            metadata = ui.text("", 14, ui.muted, false);
             ui.truncate(name, 1);
             ui.truncate(metadata, 1);
             ui.add(description, name, MATCH, WRAP, 0);
             ui.add(description, metadata, MATCH, WRAP, 4);
             row.addView(description, ui.weighted());
-            duration = ui.text("", 14, UiKit.MUTED, false);
+            duration = ui.text("", 14, ui.muted, false);
             ui.gap(row, 6);
             row.addView(duration, WRAP, WRAP);
             ui.gap(row, 8);
@@ -1184,12 +1183,12 @@ public final class PlayerActivity extends MusicActivity {
         void bind(Track track) {
             this.track = track;
             boolean active = highlighted.equals(track.id());
-            row.setBackground(ui.actionBackground(active ? ui.selected : UiKit.SURFACE,
+            row.setBackground(ui.actionBackground(active ? ui.selected : ui.surface,
                     active ? ui.selectedEdge : ui.edge, 13));
             row.setSelected(active);
-            mark.setImageDrawable(ui.glyph(active ? UiKit.Icon.PLAY : UiKit.Icon.NOTE, active ? ui.accent : UiKit.MUTED, 20));
+            mark.setImageDrawable(ui.glyph(active ? UiKit.Icon.PLAY : UiKit.Icon.NOTE, active ? ui.accent : ui.muted, 20));
             name.setText(track.title());
-            name.setTextColor(active ? ui.accent : UiKit.TEXT);
+            name.setTextColor(active ? ui.accent : ui.textColor);
             String detail = details(track);
             metadata.setText(detail);
             metadata.setVisibility(detail.isEmpty() ? View.GONE : View.VISIBLE);

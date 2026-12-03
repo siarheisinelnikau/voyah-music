@@ -50,7 +50,7 @@ public abstract class MusicActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         prefs = new MusicPreferences(this);
-        setTheme(prefs.amber() ? R.style.MusicTheme_Amber : R.style.MusicTheme);
+        setTheme(UiKit.theme(prefs));
         super.onCreate(saved);
         ui = new UiKit(this);
         settings = saved != null && saved.getBoolean("settings");
@@ -127,7 +127,7 @@ public abstract class MusicActivity extends Activity {
                     ui.dp(48), ui.dp(48));
             ui.gap(header, 12);
         }
-        TextView label = ui.text(title, 25, UiKit.TEXT, true);
+        TextView label = ui.text(title, 25, ui.textColor, true);
         ui.truncate(label, 2);
         label.setMinHeight(ui.dp(52));
         header.addView(label, ui.weighted());
@@ -180,14 +180,24 @@ public abstract class MusicActivity extends Activity {
 
         LinearLayout appearance = ui.card(16);
         ui.add(cards, appearance, MATCH, WRAP, 0);
-        ui.add(appearance, ui.text(getText(R.string.appearance), 21, UiKit.TEXT, true), MATCH, WRAP, 0);
-        ui.add(appearance, ui.text(getText(R.string.theme), 14, UiKit.MUTED, false), MATCH, WRAP, 17);
+        ui.add(appearance, ui.text(getText(R.string.appearance), 21, ui.textColor, true), MATCH, WRAP, 0);
+        ui.add(appearance, ui.text(getText(R.string.theme), 14, ui.muted, false), MATCH, WRAP, 17);
         LinearLayout themes = ui.row();
-        themes.addView(ui.button(getText(R.string.graphite), !prefs.amber(), () -> chooseTheme(false)), ui.weighted());
+        Button dark = ui.button(getText(R.string.theme_dark), !ui.light, () -> chooseTheme(false));
+        Button light = ui.button(getText(R.string.theme_light), ui.light, () -> chooseTheme(true));
+        dark.setSelected(!ui.light);
+        light.setSelected(ui.light);
+        themes.addView(dark, ui.weighted());
         ui.gap(themes, 8);
-        themes.addView(ui.button(getText(R.string.amber), prefs.amber(), () -> chooseTheme(true)), ui.weighted());
+        themes.addView(light, ui.weighted());
         ui.add(appearance, themes, MATCH, WRAP, 8);
-        ui.add(appearance, ui.text(getText(R.string.language), 14, UiKit.MUTED, false), MATCH, WRAP, 17);
+        ui.add(appearance, ui.text(getText(R.string.theme_accent), 14, ui.muted, false), MATCH, WRAP, 17);
+        LinearLayout accents = ui.row();
+        accents.addView(ui.button(getText(R.string.graphite), !prefs.amber(), () -> chooseAccent(false)), ui.weighted());
+        ui.gap(accents, 8);
+        accents.addView(ui.button(getText(R.string.amber), prefs.amber(), () -> chooseAccent(true)), ui.weighted());
+        ui.add(appearance, accents, MATCH, WRAP, 8);
+        ui.add(appearance, ui.text(getText(R.string.language), 14, ui.muted, false), MATCH, WRAP, 17);
         String[] languages = {"system", "en", "ru", "kk"};
         CharSequence[] labels = {getText(R.string.system_language), "English", "Русский", "Қазақша"};
         int current = java.util.Arrays.asList(languages).indexOf(prefs.language());
@@ -202,7 +212,7 @@ public abstract class MusicActivity extends Activity {
                             }
                         }).setNegativeButton(R.string.cancel, null).show()), MATCH, WRAP, 8);
         if (hasVisualization()) {
-            ui.add(appearance, ui.text(getText(R.string.visualization), 14, UiKit.MUTED, false), MATCH, WRAP, 17);
+            ui.add(appearance, ui.text(getText(R.string.visualization), 14, ui.muted, false), MATCH, WRAP, 17);
             LinearLayout modes = ui.row();
             String[] visualModes = {"spectrum", "wave", "off"};
             int[] names = {R.string.spectrum, R.string.wave, R.string.visualization_off};
@@ -218,7 +228,7 @@ public abstract class MusicActivity extends Activity {
             ui.add(appearance, modes, MATCH, WRAP, 8);
             Switch smooth = new Switch(this);
             smooth.setText(R.string.smooth_visualization);
-            smooth.setTextColor(UiKit.TEXT);
+            smooth.setTextColor(ui.textColor);
             smooth.setMinHeight(ui.dp(48));
             smooth.setChecked(prefs.smoothVisualization());
             smooth.setOnCheckedChangeListener((button, enabled) -> prefs.smoothVisualization(enabled));
@@ -227,7 +237,7 @@ public abstract class MusicActivity extends Activity {
         if (hasStartupAnimation()) {
             CheckBox splash = new CheckBox(this);
             splash.setText(R.string.show_splash_on_launch);
-            splash.setTextColor(UiKit.TEXT);
+            splash.setTextColor(ui.textColor);
             splash.setMinHeight(ui.dp(48));
             splash.setChecked(prefs.startupAnimation());
             splash.setOnCheckedChangeListener((button, enabled) -> prefs.startupAnimation(enabled));
@@ -236,12 +246,12 @@ public abstract class MusicActivity extends Activity {
 
         LinearLayout releases = ui.card(16);
         ui.add(cards, releases, MATCH, WRAP, 12);
-        ui.add(releases, ui.text(getText(R.string.updates), 21, UiKit.TEXT, true), MATCH, WRAP, 0);
+        ui.add(releases, ui.text(getText(R.string.updates), 21, ui.textColor, true), MATCH, WRAP, 0);
         ui.add(releases, ui.text(getString(R.string.installed_version, updates.installed()), 15,
-                UiKit.MUTED, false), MATCH, WRAP, 8);
+                ui.muted, false), MATCH, WRAP, 8);
         Switch startup = new Switch(this);
         startup.setText(R.string.startup_updates);
-        startup.setTextColor(UiKit.TEXT);
+        startup.setTextColor(ui.textColor);
         startup.setMinHeight(ui.dp(48));
         startup.setChecked(prefs.startupUpdates());
         startup.setOnCheckedChangeListener((button, enabled) -> prefs.startupUpdates(enabled));
@@ -250,14 +260,21 @@ public abstract class MusicActivity extends Activity {
         ui.add(releases, check, MATCH, WRAP, 6);
         install = ui.button(getText(R.string.download_install), true, this::requestInstall);
         ui.add(releases, install, MATCH, WRAP, 8);
-        updateStatus = ui.text("", 15, UiKit.MUTED, false);
+        updateStatus = ui.text("", 15, ui.muted, false);
         updateStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         ui.add(releases, updateStatus, MATCH, WRAP, 8);
         setContentView(root);
         renderUpdate();
     }
 
-    private void chooseTheme(boolean amber) {
+    private void chooseTheme(boolean light) {
+        if (prefs.lightTheme() != light) {
+            prefs.lightTheme(light);
+            recreate();
+        }
+    }
+
+    private void chooseAccent(boolean amber) {
         if (prefs.amber() != amber) {
             prefs.amber(amber);
             recreate();

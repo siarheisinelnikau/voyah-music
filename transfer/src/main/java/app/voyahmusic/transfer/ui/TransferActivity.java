@@ -141,9 +141,9 @@ public final class TransferActivity extends MusicActivity {
         LinearLayout bar = ui.card(12);
         LinearLayout barRow = ui.row();
         LinearLayout labels = ui.column();
-        connection = ui.text("", 17, UiKit.TEXT, true);
+        connection = ui.text("", 17, ui.textColor, true);
         connection.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        connectionDetails = ui.text("", 14, UiKit.MUTED, false);
+        connectionDetails = ui.text("", 14, ui.muted, false);
         ui.add(labels, connection, MATCH, WRAP, 0);
         ui.add(labels, connectionDetails, MATCH, WRAP, 5);
         barRow.addView(labels, ui.weighted());
@@ -167,7 +167,7 @@ public final class TransferActivity extends MusicActivity {
 
         setup = ui.card(16);
         ui.add(content, setup, MATCH, WRAP, 0);
-        TextView instructions = ui.text(getText(R.string.transfer_instructions), 15, UiKit.MUTED, false);
+        TextView instructions = ui.text(getText(R.string.transfer_instructions), 15, ui.muted, false);
         instructions.setLineSpacing(ui.dp(3), 1f);
         ui.add(setup, instructions, MATCH, WRAP, 0);
         scan = ui.button(getText(R.string.scan_qr), true, this::scan);
@@ -200,7 +200,7 @@ public final class TransferActivity extends MusicActivity {
         ui.add(files, choose, MATCH, WRAP, 8);
 
         LinearLayout footer = ui.column();
-        status = ui.text("", 15, UiKit.MUTED, false);
+        status = ui.text("", 15, ui.muted, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         ui.add(footer, status, MATCH, WRAP, 3);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -229,7 +229,7 @@ public final class TransferActivity extends MusicActivity {
         LinearLayout heading = ui.row();
         heading.addView(ui.mark(icon, 22), ui.dp(24), ui.dp(24));
         ui.gap(heading, 9);
-        heading.addView(ui.text(getText(label), 20, UiKit.TEXT, true), WRAP, WRAP);
+        heading.addView(ui.text(getText(label), 20, ui.textColor, true), WRAP, WRAP);
         ui.add(card, heading, MATCH, WRAP, 0);
     }
 
@@ -237,15 +237,15 @@ public final class TransferActivity extends MusicActivity {
         EditText field = new EditText(this);
         field.setSingleLine(true);
         field.setTextSize(17);
-        field.setTextColor(UiKit.TEXT);
-        field.setHintTextColor(UiKit.MUTED);
+        field.setTextColor(ui.textColor);
+        field.setHintTextColor(ui.muted);
         field.setHint(hint);
         int keyboard = InputType.TYPE_CLASS_NUMBER | (pin ? 0 : InputType.TYPE_NUMBER_FLAG_DECIMAL);
         field.setInputType(keyboard);
         field.setKeyListener(DigitsKeyListener.getInstance(pin ? "0123456789" : "0123456789."));
         field.setRawInputType(keyboard);
         field.setFilters(new InputFilter[] {new InputFilter.LengthFilter(pin ? 8 : 15)});
-        field.setBackground(ui.box(UiKit.SURFACE, ui.edge, 12));
+        field.setBackground(ui.box(ui.surface, ui.edge, 12));
         field.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         field.setMinHeight(ui.dp(49));
         field.setText(value);
@@ -254,7 +254,7 @@ public final class TransferActivity extends MusicActivity {
     }
 
     private void addInput(LinearLayout card, EditText field, int label, int top) {
-        TextView caption = ui.text(getText(label), 14, UiKit.TEXT, true);
+        TextView caption = ui.text(getText(label), 14, ui.textColor, true);
         caption.setLabelFor(field.getId());
         ui.add(card, caption, MATCH, WRAP, top);
         ui.add(card, field, MATCH, WRAP, 7);
@@ -398,7 +398,7 @@ public final class TransferActivity extends MusicActivity {
             case NO_WIFI, ADDRESS, CODE, CONNECTION, FAILED -> true;
             default -> false;
         };
-        status.setTextColor(failed ? UiKit.ERROR : screen.state() == TransferViewModel.State.DONE ? ui.accent : UiKit.MUTED);
+        status.setTextColor(failed ? ui.error : screen.state() == TransferViewModel.State.DONE ? ui.accent : ui.muted);
         if (screen.state() == TransferViewModel.State.CONFLICT) {
             if (clashDialog == null) clashDialog = askAboutClashes(screen.clashes());
         } else if (clashDialog != null) {
@@ -443,7 +443,7 @@ public final class TransferActivity extends MusicActivity {
             case DISCONNECTED -> R.string.car_disconnected;
         };
         set(connection, getString(title));
-        connection.setTextColor(link.state() == TransferViewModel.Link.CONNECTED ? ui.accent : UiKit.TEXT);
+        connection.setTextColor(link.state() == TransferViewModel.Link.CONNECTED ? ui.accent : ui.textColor);
         String detail = link.state() == TransferViewModel.Link.PAIRING
                 ? getString(R.string.match_confirmation, link.confirmation()) : link.address();
         set(connectionDetails, detail);
@@ -476,14 +476,14 @@ public final class TransferActivity extends MusicActivity {
 
     private void addFile(SelectedFile file, boolean busy) {
         LinearLayout row = ui.row();
-        row.setBackground(ui.box(UiKit.SURFACE, ui.edge, 12));
+        row.setBackground(ui.box(ui.surface, ui.edge, 12));
         row.setPadding(ui.dp(10), ui.dp(5), ui.dp(5), ui.dp(5));
         LinearLayout labels = ui.column();
-        TextView name = ui.text(file.name(), 15, UiKit.TEXT, true);
+        TextView name = ui.text(file.name(), 15, ui.textColor, true);
         ui.truncate(name, 2);
         ui.add(labels, name, MATCH, WRAP, 0);
         if (file.size() >= 0) {
-            ui.add(labels, ui.text(Formatter.formatShortFileSize(this, file.size()), 13, UiKit.MUTED, false), MATCH, WRAP, 4);
+            ui.add(labels, ui.text(Formatter.formatShortFileSize(this, file.size()), 13, ui.muted, false), MATCH, WRAP, 4);
         }
         row.addView(labels, ui.weighted());
         ui.gap(row, 6);

@@ -4,6 +4,9 @@
     <string name="settings">Баптаулар</string>
     <string name="appearance">Безендіру</string>
     <string name="theme">Тақырып</string>
+    <string name="theme_dark">Қараңғы</string>
+    <string name="theme_light">Ашық</string>
+    <string name="theme_accent">Акцент түсі</string>
     <string name="graphite">Графит</string>
     <string name="amber">Кәріптас</string>
     <string name="language">Тіл</string>

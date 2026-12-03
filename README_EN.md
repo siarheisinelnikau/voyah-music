@@ -12,12 +12,17 @@ A companion app for [Open Voyah Controls](https://github.com/siarheisinelnikau/o
 - Skip and pause tracks with the steering wheel keys; through Open Voyah Controls the player also appears in the home screen media card.
 - Before sending, the phone checks the files with the car: tracks the car already has are not sent again, and for files with the same name you choose **Replace**, **Keep both**, or **Skip**.
 - A needle drops onto a spinning record, setting the equalizer in motion before the player opens. Clear **Show splash screen on launch** in Settings to open the player directly.
+- In **Settings → Appearance**, choose **Dark** or **Light** independently of the Graphite or Amber accent. Dark is the default.
 
 ![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
 
-| Folders and tracks | Player settings |
+| Folders and tracks | Player in Light |
 | --- | --- |
-| ![Tracks in a music folder](docs/screenshots/folder.png) | ![Voyah Music settings](docs/screenshots/player-settings.png) |
+| ![Tracks in a music folder](docs/screenshots/folder.png) | ![Voyah Music player in Light](docs/screenshots/player-light.png) |
+
+| Settings in Dark | Settings in Light |
+| --- | --- |
+| ![Voyah Music settings in Dark](docs/screenshots/player-settings.png) | ![Voyah Music settings in Light](docs/screenshots/player-settings-light.png) |
 
 | QR pairing | Confirmation on the car display |
 | --- | --- |

@@ -12,12 +12,17 @@
 - Переключайте треки и ставьте их на паузу кнопками руля; через Open Voyah Controls плеер доступен в медиакарточке главного экрана.
 - Перед отправкой телефон сверяет файлы с машиной: уже имеющиеся треки не отправляются повторно, а для файлов с тем же именем можно выбрать «Заменить», «Оставить оба» или «Пропустить».
 - На заставке игла опускается на вращающуюся пластинку, запускает эквалайзер и открывает плеер. Чтобы сразу открыть плеер, снимите галочку **Показывать заставку при запуске** в настройках.
+- В разделе **Настройки → Оформление** можно выбрать **Тёмную** или **Светлую** тему независимо от цвета акцента. По умолчанию используется тёмная тема.
 
 ![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
 
-| Папки и треки | Настройки плеера |
+| Папки и треки | Плеер в светлой теме |
 | --- | --- |
-| ![Tracks in a music folder](docs/screenshots/folder.png) | ![Voyah Music settings](docs/screenshots/player-settings.png) |
+| ![Tracks in a music folder](docs/screenshots/folder.png) | ![Voyah Music player in Light](docs/screenshots/player-light.png) |
+
+| Настройки в тёмной теме | Настройки в светлой теме |
+| --- | --- |
+| ![Voyah Music settings in Dark](docs/screenshots/player-settings.png) | ![Voyah Music settings in Light](docs/screenshots/player-settings-light.png) |
 
 | Подключение по QR | Подтверждение на экране автомобиля |
 | --- | --- |

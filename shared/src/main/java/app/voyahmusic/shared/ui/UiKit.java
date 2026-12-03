@@ -25,36 +25,50 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.voyahmusic.shared.R;
+import app.voyahmusic.shared.data.MusicPreferences;
 
 public final class UiKit {
     public static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     public static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
 
-    public static final int PANEL = 0xff17202d;
-    public static final int SURFACE = 0xff192230;
-    public static final int TEXT = 0xffedf2fa;
-    public static final int MUTED = 0xffadbace;
-    public static final int ERROR = 0xffffbaaa;
-
     public enum Icon { NOTE, SEND, SETTINGS, BACK, PREVIOUS, NEXT, PLAY, PAUSE, SHUFFLE, REPEAT, REPEAT_ONE, MORE,
         CLOSE, SEARCH, FOLDER, FOLDER_ADD, SORT }
 
     public final int background;
+    public final int panel;
+    public final int surface;
+    public final int textColor;
+    public final int muted;
+    public final int error;
     public final int accent;
     public final int onAccent;
     public final int selected;
     public final int selectedEdge;
     public final int edge;
+    public final boolean light;
     private final Context context;
+    private final ColorStateList ripple;
+
+    public static int theme(MusicPreferences prefs) {
+        if (prefs.lightTheme()) return prefs.amber() ? R.style.MusicLightTheme_Amber : R.style.MusicLightTheme;
+        return prefs.amber() ? R.style.MusicTheme_Amber : R.style.MusicTheme;
+    }
 
     public UiKit(Context context) {
         this.context = context;
-        background = context.getColor(R.color.music_background);
+        background = role(R.attr.music_background);
+        panel = role(R.attr.music_panel);
+        surface = role(R.attr.music_surface);
+        textColor = role(R.attr.music_text);
+        muted = role(R.attr.music_muted);
+        error = role(R.attr.music_error);
         accent = role(R.attr.music_accent);
         onAccent = role(R.attr.music_on_accent);
         selected = role(R.attr.music_selected);
         selectedEdge = role(R.attr.music_selected_edge);
         edge = role(R.attr.music_edge);
+        light = role(R.attr.music_light) != 0;
+        ripple = ColorStateList.valueOf(light ? 0x26315789 : 0x30ffffff);
     }
 
     public int dp(float value) {
@@ -75,7 +89,7 @@ public final class UiKit {
 
     public LinearLayout card(int padding) {
         LinearLayout column = column();
-        column.setBackground(box(PANEL, edge, 20));
+        column.setBackground(box(panel, edge, 20));
         column.setPadding(dp(padding), dp(padding), dp(padding), dp(padding));
         return column;
     }
@@ -113,15 +127,15 @@ public final class UiKit {
     }
 
     public void styleButton(Button button, boolean primary) {
-        button.setTextColor(primary ? onAccent : TEXT);
-        button.setBackground(actionBackground(primary ? accent : SURFACE, primary ? 0 : edge, 13));
+        button.setTextColor(primary ? onAccent : textColor);
+        button.setBackground(actionBackground(primary ? accent : surface, primary ? 0 : edge, 13));
     }
 
     public ImageButton iconButton(Icon icon, CharSequence label, boolean primary, Runnable action) {
         ImageButton button = new ImageButton(context);
         button.setScaleType(ImageView.ScaleType.CENTER);
-        button.setImageDrawable(glyph(icon, primary ? onAccent : TEXT, primary ? 26 : 22));
-        button.setBackground(actionBackground(primary ? accent : SURFACE, primary ? 0 : edge, 14));
+        button.setImageDrawable(glyph(icon, primary ? onAccent : textColor, primary ? 26 : 22));
+        button.setBackground(actionBackground(primary ? accent : surface, primary ? 0 : edge, 14));
         button.setContentDescription(label);
         button.setTooltipText(label);
         button.setOnClickListener(view -> action.run());
@@ -141,7 +155,7 @@ public final class UiKit {
         view.setImageTintList(ColorStateList.valueOf(accent));
         view.setScaleType(ImageView.ScaleType.FIT_CENTER);
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] { selected, SURFACE });
+        GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] { selected, surface });
         fill.setShape(GradientDrawable.OVAL);
         view.setBackground(fill);
         return view;
@@ -161,8 +175,12 @@ public final class UiKit {
     }
 
     public Drawable actionBackground(int fill, int stroke, int radius) {
-        return new RippleDrawable(ColorStateList.valueOf(0x30ffffff),
-                box(fill, stroke, radius), box(0xffffffff, 0, radius));
+        ColorStateList feedback = light && fill == accent ? ColorStateList.valueOf(0x35ffffff) : ripple;
+        return new RippleDrawable(feedback, box(fill, stroke, radius), box(0xffffffff, 0, radius));
+    }
+
+    public Drawable controlRipple(int radius) {
+        return new RippleDrawable(ripple, null, box(0xffffffff, 0, radius));
     }
 
     public void add(LinearLayout column, View view, int width, int height, int top) {

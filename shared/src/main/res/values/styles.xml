@@ -1,4 +1,11 @@
 <resources>
+    <attr name="music_background" format="color" />
+    <attr name="music_panel" format="color" />
+    <attr name="music_surface" format="color" />
+    <attr name="music_text" format="color" />
+    <attr name="music_muted" format="color" />
+    <attr name="music_error" format="color" />
+    <attr name="music_light" format="boolean" />
     <attr name="music_accent" format="color" />
     <attr name="music_on_accent" format="color" />
     <attr name="music_selected" format="color" />
@@ -11,6 +18,14 @@
         <item name="android:statusBarColor">@color/music_background</item>
         <item name="android:navigationBarColor">@color/music_background</item>
         <item name="android:colorAccent">?attr/music_accent</item>
+        <item name="android:colorBackgroundFloating">?attr/music_panel</item>
+        <item name="music_background">@color/music_background</item>
+        <item name="music_panel">#17202D</item>
+        <item name="music_surface">#192230</item>
+        <item name="music_text">#EDF2FA</item>
+        <item name="music_muted">#ADBACE</item>
+        <item name="music_error">#FFBAAA</item>
+        <item name="music_light">false</item>
         <item name="music_accent">#B5CFFF</item>
         <item name="music_on_accent">#182842</item>
         <item name="music_selected">#253752</item>
@@ -23,5 +38,34 @@
         <item name="music_selected">#4F3913</item>
         <item name="music_selected_edge">#785E36</item>
         <item name="music_edge">#3F3B38</item>
+    </style>
+    <style name="MusicLightTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">?attr/music_background</item>
+        <item name="android:statusBarColor">?attr/music_background</item>
+        <item name="android:navigationBarColor">?attr/music_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">?attr/music_accent</item>
+        <item name="android:colorBackgroundFloating">?attr/music_panel</item>
+        <item name="music_background">#EFF3F9</item>
+        <item name="music_panel">#FCFDFF</item>
+        <item name="music_surface">#F0F4FA</item>
+        <item name="music_text">#172338</item>
+        <item name="music_muted">#4A5C73</item>
+        <item name="music_error">#9D3527</item>
+        <item name="music_light">true</item>
+        <item name="music_accent">#315789</item>
+        <item name="music_on_accent">#FFFFFF</item>
+        <item name="music_selected">#DBE8FA</item>
+        <item name="music_selected_edge">#819CC4</item>
+        <item name="music_edge">#C6D2E3</item>
+    </style>
+    <style name="MusicLightTheme.Amber" parent="MusicLightTheme">
+        <item name="music_accent">#765017</item>
+        <item name="music_selected">#F4E8D0</item>
+        <item name="music_selected_edge">#AB8950</item>
+        <item name="music_edge">#D8CEBC</item>
     </style>
 </resources>
