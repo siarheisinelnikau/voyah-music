@@ -19,6 +19,9 @@
     <string name="installed_version">Установлена версия %1$s</string>
     <string name="startup_updates">Проверять обновления при запуске</string>
     <string name="show_splash_on_launch">Показывать заставку при запуске</string>
+    <string name="splash_style">Стиль заставки</string>
+    <string name="splash_classic">Классическая</string>
+    <string name="splash_large">Крупная</string>
     <string name="visualization">Визуализация</string>
     <string name="spectrum">Спектр</string>
     <string name="wave">Волна</string>

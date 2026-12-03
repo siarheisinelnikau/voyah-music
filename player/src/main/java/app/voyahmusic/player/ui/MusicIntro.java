@@ -12,22 +12,19 @@ import android.view.ViewParent;
 
 import java.util.function.Consumer;
 
-import static app.voyahmusic.player.ui.IntroPacing.ease;
-
 /** Owns the finite startup animation and gives control back to the existing player on dismissal. */
 @SuppressLint("ViewConstructor")
 final class MusicIntro extends View {
     private static final int STEADY_FRAMES = 3;
     private static final long SETTLE_LIMIT_NANOS = 150_000_000L;
     private static final float WATCHDOG_SLACK_MS = 1_500f;
-    private static final float CONTENT_DEPTH = .10f;
 
     private final float durationScale;
     private final float heldMillis;
     private final boolean veiled;
     private final View content;
     private final Consumer<Boolean> onInterruption;
-    private final MusicIntroScene scene;
+    private final StartupScene scene;
     private final Choreographer.FrameCallback tick = this::onFrame;
     private final Runnable watchdog = this::finish;
 
@@ -42,14 +39,14 @@ final class MusicIntro extends View {
     private float introMillis;
 
     MusicIntro(Context context, View content, float durationScale, float heldMillis, boolean veiled,
-            Consumer<Boolean> onInterruption) {
+            StartupScene scene, Consumer<Boolean> onInterruption) {
         super(context);
         this.durationScale = durationScale;
         this.heldMillis = heldMillis;
         this.veiled = veiled;
         this.content = content;
         this.onInterruption = onInterruption;
-        scene = new MusicIntroScene(context);
+        this.scene = scene;
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setOutlineProvider(null);
         setTranslationZ(1_000f);
@@ -68,7 +65,7 @@ final class MusicIntro extends View {
         Choreographer.getInstance().removeFrameCallback(tick);
         removeCallbacks(watchdog);
         scheduled = false;
-        placeContent(0f);
+        placeContent(1f);
         super.onDetachedFromWindow();
     }
 
@@ -92,7 +89,7 @@ final class MusicIntro extends View {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
         scene.layout(width, height);
         if (heldMillis >= 0f) post(() -> {
-            if (!finished && isAttachedToWindow()) placeContent(contentDepth(heldMillis));
+            if (!finished && isAttachedToWindow()) placeContent(scene.contentScale(heldMillis, veiled));
         });
     }
 
@@ -129,21 +126,21 @@ final class MusicIntro extends View {
             if (!hasWindowFocus()) return;
             if (firstFrame < 0) {
                 firstFrame = now;
-                float limit = SETTLE_LIMIT_NANOS / 1_000_000f + MusicIntroScene.END * 1.5f;
+                float limit = SETTLE_LIMIT_NANOS / 1_000_000f + scene.durationMillis() * 1.5f;
                 postDelayed(watchdog, (long) (limit * durationScale + WATCHDOG_SLACK_MS));
             }
             if (!veiled && !settle.onFrame(now) && now - firstFrame < SETTLE_LIMIT_NANOS) {
                 schedule();
                 return;
             }
-            clock = new IntroPacing.Clock(frameNanos, (long) (MusicIntroScene.END * durationScale * 1_000_000L));
+            clock = new IntroPacing.Clock(frameNanos, (long) (scene.durationMillis() * durationScale * 1_000_000L));
         }
         introMillis = clock.onFrame(now) / 1_000_000f / durationScale;
-        if (introMillis >= MusicIntroScene.END) {
+        if (introMillis >= scene.durationMillis()) {
             finish();
             return;
         }
-        placeContent(contentDepth(introMillis));
+        placeContent(scene.contentScale(introMillis, veiled));
         invalidate();
         schedule();
     }
@@ -153,34 +150,28 @@ final class MusicIntro extends View {
         finished = true;
         Choreographer.getInstance().removeFrameCallback(tick);
         removeCallbacks(watchdog);
-        placeContent(0f);
+        placeContent(1f);
         ViewParent parent = getParent();
         if (parent instanceof ViewGroup group) group.removeView(this);
     }
 
-    private float contentDepth(float time) {
-        float entry = veiled ? ease(time, 0f, MusicIntroScene.ENTRY_END) : 1f;
-        return Math.min(entry, 1f - MusicIntroScene.opening(time));
-    }
-
-    private void placeContent(float depth) {
+    private void placeContent(float scale) {
         if (content == null) return;
-        if (depth <= 0f) {
+        if (scale >= 1f) {
             content.setScaleX(1f);
             content.setScaleY(1f);
             content.resetPivot();
             return;
         }
         // Translate the overlay's record center into the player's own coordinates.
-        float x = scene.recordX;
-        float y = scene.recordY;
+        float x = scene.recordX();
+        float y = scene.recordY();
         for (View view = content; view != null && view != getParent(); ) {
             x -= view.getLeft();
             y -= view.getTop();
             ViewParent parent = view.getParent();
             view = parent instanceof View ? (View) parent : null;
         }
-        float scale = 1f - CONTENT_DEPTH * depth;
         content.setPivotX(x);
         content.setPivotY(y);
         content.setScaleX(scale);

@@ -167,7 +167,7 @@ public final class PlayerActivity extends MusicActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        MusicIntroOverlay.onStart(this, prefs.startupAnimation());
+        MusicIntroOverlay.onStart(this, prefs.startupAnimation(), prefs.largeStartupAnimation());
         visible = true;
         followOnOpen = true;
         model.observe(this::tracks, this::renderReceiver);

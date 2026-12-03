@@ -25,8 +25,8 @@ import static app.voyahmusic.player.ui.IntroPacing.lerp;
 import static app.voyahmusic.player.ui.IntroPacing.span;
 
 /** Draws the record, tonearm and sound in one pass over the already-laid-out player. */
-final class MusicIntroScene {
-    static final float ENTRY_END = 180f;
+final class MusicIntroScene implements StartupScene {
+    private static final float ENTRY_END = 180f;
     static final float NEEDLE_CONTACT = 430f;
     static final float RELEASE = 1310f;
     static final float END = 1940f;
@@ -66,8 +66,8 @@ final class MusicIntroScene {
     private float height;
     private float reach;
     private float radius;
-    float recordX;
-    float recordY;
+    private float recordX;
+    private float recordY;
 
     MusicIntroScene(Context context) {
         this.context = context;
@@ -85,7 +85,24 @@ final class MusicIntroScene {
                 new float[] {0f, IRIS_CLEAR, 1f}, Shader.TileMode.CLAMP);
     }
 
-    void layout(int width, int height) {
+    @Override public float durationMillis() {
+        return END;
+    }
+
+    @Override public float recordX() {
+        return recordX;
+    }
+
+    @Override public float recordY() {
+        return recordY;
+    }
+
+    @Override public float contentScale(float time, boolean returning) {
+        float entry = returning ? ease(time, 0f, ENTRY_END) : 1f;
+        return 1f - .10f * Math.min(entry, 1f - opening(time));
+    }
+
+    @Override public void layout(int width, int height) {
         this.width = width;
         this.height = height;
         boolean wide = width >= 1.65f * height;
@@ -122,7 +139,7 @@ final class MusicIntroScene {
         return progress * progress * (3f - 2f * progress);
     }
 
-    void draw(Canvas canvas, float time, boolean returning) {
+    @Override public void draw(Canvas canvas, float time, boolean returning) {
         if (radius <= 0f || time >= END) return;
         float entry = returning ? ease(time, 0f, ENTRY_END) : 1f;
         float open = opening(time);

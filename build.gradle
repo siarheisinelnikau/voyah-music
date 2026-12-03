@@ -22,8 +22,8 @@ subprojects { module ->
         android {
             defaultConfig {
                 targetSdk 34
-                versionCode 13
-                versionName '0.2.11'
+                versionCode 14
+                versionName '0.2.12'
             }
             if (providers.environmentVariable('VOYAH_MUSIC_KEYSTORE').isPresent()) {
                 signingConfigs {

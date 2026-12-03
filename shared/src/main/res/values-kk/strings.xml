@@ -19,6 +19,9 @@
     <string name="installed_version">Орнатылған нұсқа %1$s</string>
     <string name="startup_updates">Іске қосылғанда жаңартуларды тексеру</string>
     <string name="show_splash_on_launch">Іске қосылғанда ашылу экранын көрсету</string>
+    <string name="splash_style">Ашылу экранының стилі</string>
+    <string name="splash_classic">Классикалық</string>
+    <string name="splash_large">Үлкен</string>
     <string name="visualization">Визуализация</string>
     <string name="spectrum">Спектр</string>
     <string name="wave">Толқын</string>

@@ -19,7 +19,7 @@ final class MusicIntroOverlay {
 
     private MusicIntroOverlay() {}
 
-    static void onStart(Activity activity, boolean enabled) {
+    static void onStart(Activity activity, boolean enabled, boolean large) {
         boolean arrived = ARRIVALS.onStart();
         float held = heldMillis(activity);
         if (held < 0f && (!arrived || !enabled || !ValueAnimator.areAnimatorsEnabled())) return;
@@ -34,8 +34,9 @@ final class MusicIntroOverlay {
         boolean veiled = held < 0f && decor.isAttachedToWindow() && !interrupted
                 && !activity.getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
         interrupted = false;
+        StartupScene scene = large ? new MusicIntroScene(activity) : new ClassicMusicIntroScene(activity);
         MusicIntro intro = new MusicIntro(activity, activity.findViewById(android.R.id.content),
-                Math.max(scale, .01f), held, veiled, wasInterrupted -> interrupted = wasInterrupted);
+                Math.max(scale, .01f), held, veiled, scene, wasInterrupted -> interrupted = wasInterrupted);
         intro.setTag(TAG);
         decor.addView(intro, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

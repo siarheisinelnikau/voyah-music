@@ -11,7 +11,7 @@ A companion app for [Open Voyah Controls](https://github.com/siarheisinelnikau/o
 - The list scrolls to the playing track by itself, and the player draws the sound as a spectrum or a wave while it plays.
 - Skip and pause tracks with the steering wheel keys; through Open Voyah Controls the player also appears in the home screen media card.
 - Before sending, the phone checks the files with the car: tracks the car already has are not sent again, and for files with the same name you choose **Replace**, **Keep both**, or **Skip**.
-- A needle drops onto a spinning record, setting the equalizer in motion before the player opens. Clear **Show splash screen on launch** in Settings to open the player directly.
+- In **Settings → Appearance**, choose the **Classic** splash screen (the default) or **Large**, which shows a tonearm dropping onto a full-size record. Clear **Show splash screen on launch** to open the player directly.
 - In **Settings → Appearance**, choose **Dark** or **Light** independently of the Graphite or Amber accent. Dark is the default.
 
 ![Voyah Music player in the wide head-unit layout](docs/screenshots/player.png)
@@ -28,7 +28,9 @@ A companion app for [Open Voyah Controls](https://github.com/siarheisinelnikau/o
 | --- | --- |
 | ![QR pairing on the head unit](docs/screenshots/receive.png) | ![Pairing confirmation on the head unit](docs/screenshots/approve.png) |
 
-![Voyah Music startup animation](docs/screenshots/intro.png)
+| Splash screen settings | Large splash screen |
+| --- | --- |
+| ![Classic and Large splash screen settings](docs/screenshots/splash-settings.png) | ![Voyah Music Large startup animation](docs/screenshots/intro.png) |
 
 | Phone transfer | Phone settings |
 | --- | --- |

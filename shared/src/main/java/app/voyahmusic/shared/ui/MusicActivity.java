@@ -14,6 +14,8 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -242,6 +244,16 @@ public abstract class MusicActivity extends Activity {
             splash.setChecked(prefs.startupAnimation());
             splash.setOnCheckedChangeListener((button, enabled) -> prefs.startupAnimation(enabled));
             ui.add(appearance, splash, MATCH, WRAP, 10);
+            ui.add(appearance, ui.text(getText(R.string.splash_style), 14, ui.muted, false), MATCH, WRAP, 8);
+            RadioGroup styles = new RadioGroup(this);
+            styles.setOrientation(LinearLayout.HORIZONTAL);
+            RadioButton classic = splashStyle(R.string.splash_classic);
+            RadioButton large = splashStyle(R.string.splash_large);
+            styles.addView(classic, new RadioGroup.LayoutParams(0, WRAP, 1f));
+            styles.addView(large, new RadioGroup.LayoutParams(0, WRAP, 1f));
+            styles.check(prefs.largeStartupAnimation() ? large.getId() : classic.getId());
+            styles.setOnCheckedChangeListener((group, checked) -> prefs.largeStartupAnimation(checked == large.getId()));
+            ui.add(appearance, styles, MATCH, WRAP, 0);
         }
 
         LinearLayout releases = ui.card(16);
@@ -265,6 +277,15 @@ public abstract class MusicActivity extends Activity {
         ui.add(releases, updateStatus, MATCH, WRAP, 8);
         setContentView(root);
         renderUpdate();
+    }
+
+    private RadioButton splashStyle(int label) {
+        RadioButton option = new RadioButton(this);
+        option.setId(View.generateViewId());
+        option.setText(label);
+        option.setTextColor(ui.textColor);
+        option.setMinHeight(ui.dp(48));
+        return option;
     }
 
     private void chooseTheme(boolean light) {

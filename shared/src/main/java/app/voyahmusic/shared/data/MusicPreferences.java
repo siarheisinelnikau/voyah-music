@@ -54,6 +54,14 @@ public final class MusicPreferences {
         values.edit().putBoolean("startup_animation", enabled).apply();
     }
 
+    public boolean largeStartupAnimation() {
+        return values.getBoolean("large_startup_animation", false);
+    }
+
+    public void largeStartupAnimation(boolean enabled) {
+        values.edit().putBoolean("large_startup_animation", enabled).apply();
+    }
+
     /** The player's visualization: {@code spectrum}, {@code wave} or {@code off}, as in Voyah Radio. */
     public String visualization() {
         return values.getString("visualization", "spectrum");
